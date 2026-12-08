@@ -8,10 +8,11 @@
  *   txd/{tanggal}    { t: { id: JSON } }  transaksi dikelompokkan per hari (hemat kuota baca)
  *   keluar/{id}      { j: JSON }          uang keluar
  *   hari/{tanggal}   { j: JSON }          ringkasan tutup hari
+ *   qris/{id}        { token, teks } -> { j: JSON }  notifikasi QRIS GoPay dari HP pembaca (MacroDroid)
  */
 const V = '11.0.2';
 const CFG = window.FIREBASE_CONFIG;
-const KOLEKSI = ['meta', 'menu', 'txd', 'keluar', 'hari'];
+const KOLEKSI = ['meta', 'menu', 'txd', 'keluar', 'hari', 'qris'];
 
 function siap(api) {
   window.__cloud = api;
@@ -61,7 +62,7 @@ if (!CFG || !CFG.apiKey || /ISI_/.test(CFG.apiKey)) {
           }, (err) => onError && onError(c, err));
         });
       },
-      /** Tulis sekumpulan perubahan. ops: {c,id,j} | {c,id,del:true} | {c:'txd',id,f,j} | {c:'txd',id,f,del:true} */
+      /** Tulis sekumpulan perubahan. ops: {c,id,j} | {c,id,j,f} (meta per kolom) | {c,id,del:true} | {c:'txd',id,f,j} | {c:'txd',id,f,del:true} */
       tulis(kode, ops) {
         const jalan = [];
         for (let i = 0; i < ops.length; i += 400) {
@@ -70,6 +71,7 @@ if (!CFG || !CFG.apiKey || /ISI_/.test(CFG.apiKey)) {
             const r = ref(kode, o.c, o.id);
             if (o.c === 'txd') b.set(r, { t: { [o.f]: o.del ? F.deleteField() : o.j } }, { merge: true });
             else if (o.del) b.delete(r);
+            else if (o.f) b.set(r, { j: o.j, f: o.f }, { merge: true }); // per kolom: perubahan HP lain di kolom lain tetap ada
             else b.set(r, { j: o.j });
           });
           jalan.push(b.commit());

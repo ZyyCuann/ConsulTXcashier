@@ -21,7 +21,7 @@
   /* turunan untuk keterbacaan (dicek kontrasnya) */
   --purple-d:#6A2FB8;--purple-t:#F1E7FC;--pink-t:#FCE1EC;--pink-x:#A81C59;--coral-t:#FFE1DF;--coral-x:#A8322C;--peach-t:#FFE9D2;
   /* netral */
-  --ink:#3B1A5C;--ink-2:#533077;--muted:#6B5A7A;--on-dark:#E6D8F5;
+  --ink:#3B1A5C;--ink-rgb:59,26,92;--ink-2:#533077;--muted:#6B5A7A;--on-dark:#E6D8F5;
   --bg:#FFF6EC;--surface:#FFFFFF;--line:#F3DFCB;--control:#9C7A5E;
   /* spacing */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--page:24px;
@@ -30,6 +30,45 @@
   --ui:Poppins,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:only light;
 }
+/* Tema warna (Profil → Info toko). Ungu = bawaan. */
+html[data-tema=biru]{--purple:#1B4EF5;--purple-d:#1238C2;--purple-t:#E6EDFF;--pink:#3874FF;--pink-t:#F4CEFF;--pink-x:#7A2A96;--peach:#5996FF;--peach-t:#EAF1FF;--ink:#0E1F5C;--ink-rgb:14,31,92;--ink-2:#22367A;--muted:#55627F;--on-dark:#D6E0FF;--bg:#F5F8FF;--line:#DCE5FA;--control:#7183A8}
+html[data-tema=ceria]{--purple:#0055DA;--purple-d:#0041A8;--purple-t:#E3EDFC;--pink:#FF0052;--pink-t:#FFE0EA;--pink-x:#B0003A;--peach:#FFD400;--peach-t:#FFF6CC;--ink:#14213D;--ink-rgb:20,33,61;--ink-2:#2A3A5E;--muted:#5B6478;--on-dark:#D9E6FF;--bg:#FFFBEA;--line:#F1E6B8;--control:#8C8560}
+html[data-tema=pink]{--purple:#D6336F;--purple-d:#A8204F;--purple-t:#FFE7F0;--pink:#FA699E;--pink-t:#FFE7F0;--pink-x:#A8204F;--peach:#4ADD82;--peach-t:#E2F9EA;--ink:#4A1830;--ink-rgb:74,24,48;--ink-2:#6B2A48;--muted:#7A5A68;--on-dark:#FFD9E7;--bg:#FFF5F9;--line:#FBD9E6;--control:#A0788A}
+html[data-tema=oranye]{--purple:#C7341A;--purple-d:#9E2712;--purple-t:#FDEBE6;--pink:#FB6C00;--pink-t:#FFEBD9;--pink-x:#A84800;--peach:#F9B637;--peach-t:#FFF1D6;--ink:#4A1F0E;--ink-rgb:74,31,14;--ink-2:#6B3218;--muted:#7A6050;--on-dark:#FFE3D2;--bg:#FFF8EE;--line:#F6DFC4;--control:#A07A5A}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--s2)}
+.temas button{border:2px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:var(--s2);display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:600;font-size:13px}
+.temas button.on{border-color:var(--purple);box-shadow:0 0 0 2px var(--purple-t)}
+.temas .sw{display:flex;height:28px;border-radius:6px;overflow:hidden}
+.temas .sw i{flex:1}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:var(--s3)}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:var(--s3);display:flex;flex-direction:column;gap:3px;min-width:0}
+.scard .nm{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:600;font-size:14px}
+.scard .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.scard .sisa{display:flex;align-items:baseline;gap:4px}
+.scard .sisa b{font-size:24px;line-height:1.1;color:var(--purple)}
+.scard.low .sisa b{color:var(--pink)}
+.scard .ket{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard .bar{height:5px;border-radius:3px;background:var(--purple-t);overflow:hidden;margin:4px 0}
+.scard .bar i{display:block;height:5px;background:var(--purple)}
+.scard.low .bar i{background:var(--pink)}
+.scard .pm{display:flex;gap:6px;margin-top:2px}
+.scard .pm button{flex:1;height:40px;border-radius:10px;font-size:20px;font-weight:600}
+.pmin{border:1px solid var(--control);background:var(--surface);color:var(--ink)}
+.pplus{border:0;background:var(--purple);color:#fff}
+.chips{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips button{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);padding:0 14px;font-weight:600;font-size:13px;white-space:nowrap}
+.chips button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.kbar{position:sticky;bottom:var(--s2);z-index:5;background:var(--ink);color:#fff;border-radius:14px;padding:var(--s3) var(--s4);display:none;align-items:center;gap:var(--s3);border:0;width:100%;text-align:left}
+.kbar b{font-size:15px}
+.kbar span.l{background:var(--peach);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700}
+.step{display:flex;align-items:center;gap:var(--s2)}
+.step button{width:52px;height:52px;border-radius:12px;font-size:22px;font-weight:600}
+.step input{flex:1;min-width:0;height:52px;border-radius:12px;border:2px solid var(--purple);text-align:center;font-size:22px;font-weight:700;color:var(--ink);background:var(--surface)}
+.opsi{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:var(--s3);color:var(--ink);width:100%}
+.opsi.on{border:2px solid var(--purple);background:var(--purple-t)}
+.opsi .t{display:flex;justify-content:space-between;gap:var(--s2);font-weight:700}
+.qbig{font-size:34px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--purple-d)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--ui);-webkit-tap-highlight-color:transparent}
@@ -80,6 +119,7 @@ main{min-height:0;position:relative}
 .cols.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .cols.side{grid-template-columns:minmax(300px,2fr) minmax(0,3fr)}
 .stack{display:flex;flex-direction:column;gap:var(--s5);min-width:0}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s5);align-items:start}
 .panel{background:var(--surface);border-radius:var(--r-lg);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4);min-width:0}
 .panel.dark{background:var(--ink);color:#fff}
 .panel.dark .muted,.panel.dark .label{color:var(--on-dark)}
@@ -151,7 +191,7 @@ main{min-height:0;position:relative}
 .paybtn b{font-size:22px;font-variant-numeric:tabular-nums}
 .paybtn:disabled{background:#EFE7EE;color:#6E6175}
 .cartbar{display:none}
-.closed{position:absolute;inset:0;background:rgba(59,26,92,.92);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);text-align:center;padding:var(--s5);z-index:5}
+.closed{position:absolute;inset:0;background:rgba(var(--ink-rgb),.92);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);text-align:center;padding:var(--s5);z-index:5}
 
 /* ---------- bayar ---------- */
 .bill{display:flex;flex-direction:column}
@@ -246,7 +286,7 @@ table.data tbody tr:last-child td{border-bottom:0}
 .switch.on{background:var(--purple)}.switch.on::after{left:24px}
 
 /* modal, sheet, toast */
-.modal{position:fixed;inset:0;background:rgba(59,26,92,.55);display:flex;align-items:center;justify-content:center;padding:var(--s4);z-index:50}
+.modal{position:fixed;inset:0;background:rgba(var(--ink-rgb),.55);display:flex;align-items:center;justify-content:center;padding:var(--s4);z-index:50}
 .modal .box{background:var(--surface);border-radius:20px;padding:var(--s5);width:460px;max-width:100%;display:flex;flex-direction:column;gap:var(--s4);max-height:calc(100% - 32px);overflow-y:auto}
 .modal .box.wide{width:560px}
 .toast{position:fixed;left:50%;bottom:calc(24px + var(--nav) + var(--cartbar) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:var(--s3) var(--s5);border-radius:var(--r-md);font-size:14px;z-index:60;max-width:calc(100% - 32px)}
@@ -257,8 +297,8 @@ table.data tbody tr:last-child td{border-bottom:0}
   @page{size:58mm auto;margin:0}
   body{background:#fff}
   .app,.modal,.toast,.bnav,.cartbar{display:none!important}
-  #print{display:block;font:11px/1.35 var(--mono);color:#000;width:58mm;padding:2mm}
-  #print pre{margin:0 0 6mm;white-space:pre-wrap;font:inherit}
+  #print{display:block;font:2.45mm/1.3 var(--mono);color:#000;width:48mm;padding:0 0 0 1mm}
+  #print pre{margin:0 0 6mm;white-space:pre;overflow:hidden;font:inherit}
   #print pre+pre{page-break-before:always}
 }
 
@@ -278,6 +318,9 @@ table.data tbody tr:last-child td{border-bottom:0}
   :root{--page:20px}
   .cols,.cols.even,.cols.side{grid-template-columns:minmax(0,1fr)}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kbar{display:flex}
+  .kpis .kpi.main,.kpis .kpi:nth-child(4):last-child{grid-column:span 2}
+  .kpis .kpi .v{font-size:clamp(16px,5.6vw,22px);white-space:nowrap}
   .kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.k3 .kpi.dark{grid-column:1/-1}
   .sticky{position:static}
   .rw-detail{display:none}
@@ -502,12 +545,14 @@ function hitungStok(bahan, keluar, txs, tanggal) {
     const x = k.bahanId && r[k.bahanId];
     if (!x) return;
     const w = k.waktu || k.tanggal + "T00:00:00+07:00";
-    x.masuk += +k.jumlah || 0, (!x.mulai || w < x.mulai) && (x.mulai = w);
+    x.masuk += +k.jumlah || 0, (!x.mulai || w < x.mulai) && (x.mulai = w), +k.jumlah > 0 && k.kategori !== "opname" && (!x.akhirW || w > x.akhirW) && (x.akhirW = w, x.akhir = +k.jumlah);
   });
   lunas(txs).forEach((t) => {
     if (t.contoh) return;
     t.items.forEach((i) => {
-      const rs = i.resep || (menuById(i.menuId) || {}).resep || [];
+      const base = String(i.menuId).endsWith(TN) ? String(i.menuId).slice(0, -TN.length) : i.menuId, mn = S.menu.find((x) => x.id === base) || {}, rs = (i.resep || mn.resep || []).slice();
+      (STOK_MENU[base] || []).forEach(([bahanId, qty]) => rs.some((q) => q.bahanId === bahanId) || rs.push({ bahanId, qty }));
+      mn.nasi && base === i.menuId && !rs.some((q) => q.bahanId === "beras") && rs.push({ bahanId: "beras", qty: 1 });
       rs.forEach((q) => {
         const x = r[q.bahanId];
         if (!x || !x.mulai || t.waktu < x.mulai) return;
@@ -587,6 +632,66 @@ function resiTeks(t, set, salinan) {
     tg(set.kakiResi || "Terima kasih")
   ].join("\n");
 }
+const TEMA = [["ungu", "Ungu (asli)", ["#FFC994", "#E0307A", "#C9A6EE", "#8540DD"], "#8540DD"], ["biru", "Biru", ["#F4CEFF", "#5996FF", "#3874FF", "#1B4EF5"], "#1B4EF5"], ["ceria", "Ceria", ["#FF0052", "#FFD400", "#00C68D", "#0055DA"], "#0055DA"], ["pink", "Pink", ["#FFE7F0", "#FF9FC7", "#FA699E", "#4ADD82"], "#D6336F"], ["oranye", "Oranye", ["#FFDD9C", "#F9B637", "#FB6C00", "#E73F1E"], "#C7341A"]];
+function terapkanTema() {
+  const t = TEMA.find((x) => x[0] === S.set.tema) || TEMA[0];
+  document.documentElement.dataset.tema !== t[0] && (document.documentElement.dataset.tema = t[0]);
+  const mc = document.querySelector('meta[name="theme-color"]');
+  mc && mc.content !== t[3] && (mc.content = t[3]);
+}
+/* Ambil nominal dari teks notifikasi, mis. "Pembayaran Rp25.000 berhasil diterima" -> 25000 */
+function nominalDari(teks) {
+  const m = String(teks || "").match(/Rp\.?\s?([\d.,]+)/i);
+  if (!m) return 0;
+  const a = m[1].replace(/[.,]\d{2}$/, "").replace(/[^\d]/g, "");
+  return parseInt(a, 10) || 0;
+}
+const qrisTunggu = () => S.tx.filter((t) => t.status === "pending" && t.qrisTunggu).sort((a, b) => a.waktu.localeCompare(b.waktu));
+async function lunasQris(t, info) {
+  await cekPergantianHari();
+  const tglPesan = t.tanggal;
+  Object.assign(t, { status: "lunas", metode: "qris", dibayar: t.total, kembalian: 0, qrisDicek: !0, waktuPesan: t.waktuPesan || t.waktu, tanggal: hariIni(), waktu: isoNow(), qrisOtomatis: !!info, kasir: t.kasir || S.set.kasir }), tglPesan !== t.tanggal && (t.tanggalPesan = tglPesan), delete t.qrisTunggu, info && (t.qrisTeks = String(info).slice(0, 200));
+  S.pendingId === t.id && (S.pendingId = null, S.cart = { items: [], jenis: "makan", meja: "", catatan: "" }), await updateTx(t);
+}
+/* Notifikasi QRIS masuk -> cocokkan ke pesanan yang menunggu QRIS dengan nominal sama (yang paling lama dulu). */
+const QR = { proses: new Set() };
+async function prosesQris() {
+  if (!S.qris) return;
+  const batas = Date.now() - 864e5;
+  for (const q of S.qris) {
+    if (q.dipakai || q.abaikan || QR.proses.has(q.id)) continue;
+    if (q.dibuat && Date.parse(q.dibuat) < batas) continue;
+    const n = q.nominal || nominalDari(q.teks);
+    if (!n) continue;
+    const t = qrisTunggu().find((x) => x.total === n);
+    if (!t) continue;
+    QR.proses.add(q.id), await lunasQris(t, q.teks || "QRIS"), await simpanQris(q.id, Object.assign({}, q, { nominal: n, dipakai: t.id, nomor: t.nomor })), toast("QRIS ".concat(rp(n), " masuk \u2192 ").concat(t.nomor, " lunas")), render();
+  }
+}
+async function simpanQris(id, o) {
+  const j = JSON.stringify(Object.assign({}, o, { id: void 0 }));
+  if (CL.on) CL.m.qris.set(id, j), await cloudTulis([{ c: "qris", id, j }]);
+  terapkanQris();
+}
+function terapkanQris() {
+  S.qris = [...CL.m.qris.entries()].map(([id, j]) => Object.assign(JSON.parse(j), { id })).sort((a, b) => String(a.dibuat || "").localeCompare(String(b.dibuat || "")));
+}
+const qrisLepas = () => (S.qris || []).filter((q) => !q.dipakai && !q.abaikan && (!q.dibuat || Date.parse(q.dibuat) > Date.now() - 864e5));
+const KATB = [["daging", "Ayam & Daging"], ["ikan", "Ikan"], ["pelengkap", "Telur & Pelengkap"], ["sayur", "Sayur, Bumbu & Beras"], ["minuman", "Minuman"], ["lain", "Lainnya"]],
+  KATB_DEF = { ayam: "daging", tunjang: "daging", daging: "daging", cincang: "daging", usus: "daging", ati: "daging", "ikan-bakar": "ikan", bawal: "ikan", kembung: "ikan", tongkol: "ikan", lele: "ikan", telur: "pelengkap", kentang: "pelengkap", beras: "sayur" },
+  /* bahan stok tambahan (tidak memengaruhi modal menu): [id, nama, harga biasa per satuan beli, satuan beli, isi, satuan pakai, kategori] */
+  BAHAN_STOK0 = [["tempe", "Tempe", 0, "papan", 10, "potong", "pelengkap"], ["krp-kulit", "Kerupuk kulit", 0, "bungkus", 1, "bungkus", "pelengkap"], ["dorokdok", "Dorokdok", 0, "bungkus", 1, "bungkus", "pelengkap"], ["peyek", "Peyek udang", 0, "bungkus", 1, "bungkus", "pelengkap"], ["krp-putih", "Kerupuk putih", 0, "bungkus", 1, "bungkus", "pelengkap"], ["sayur", "Nangka & daun singkong", 0, "ikat", 5, "porsi", "sayur"], ["cabai", "Cabai giling", 0, "kg", 1, "kg", "sayur"], ["bawang", "Bawang merah", 0, "kg", 1, "kg", "sayur"], ["santan", "Santan & minyak", 0, "liter", 1, "liter", "sayur"], ["gas", "Gas LPG", 0, "tabung", 1, "tabung", "sayur"], ["nutrisari", "Nutrisari", 0, "renceng", 10, "sachet", "minuman"], ["air", "Air mineral", 0, "dus", 24, "botol", "minuman"], ["teh-pucuk", "Teh Pucuk", 0, "dus", 24, "botol", "minuman"], ["teh-botol", "Teh Botol", 0, "krat", 24, "botol", "minuman"], ["susu", "Susu", 0, "dus", 24, "kotak", "minuman"], ["kopi", "Kopi", 0, "renceng", 10, "sachet", "minuman"]].map(([id, nama, harga, satuan, isi, unit, kat]) => ({ id, nama, harga, satuan, isi, unit, kat, stokSaja: !0 })),
+  /* menu -> bahan stok yang ikut berkurang saat terjual (selain resep modal) */
+  STOK_MENU = { "tempe-balado": [["tempe", 1]], "kerupuk-kulit": [["krp-kulit", 1]], dorokdok: [["dorokdok", 1]], peyek: [["peyek", 1]], "kerupuk-putih": [["krp-putih", 1]], "sayur-kuah": [["sayur", 1]], nutrisari: [["nutrisari", 1]], air: [["air", 1]], "teh-pucuk": [["teh-pucuk", 1]], "teh-botol": [["teh-botol", 1]], susu: [["susu", 1]], kopi: [["kopi", 1]] },
+  katBahan = (b) => b.kat || KATB_DEF[b.id] || "lain",
+  katKeluarDari = (b) => !b ? "lain" : b.id === "beras" ? "beras" : b.id === "gas" ? "gas_listrik" : ["daging", "ikan"].includes(katBahan(b)) ? "ayam_daging" : katBahan(b) === "sayur" ? "sayur_bumbu" : "lain";
+/* Tambahkan bahan stok baru ke data lama tanpa mengubah yang sudah ada. */
+function lengkapiBahan() {
+  let ubah = !1;
+  BAHAN_STOK0.forEach((b) => { S.bahan.some((x) => x.id === b.id) || (S.bahan.push(Object.assign({}, b)), ubah = !0); });
+  return ubah;
+}
+const FOTO0 = new Set(["air", "ati", "ayam-bakar", "ayam-goreng", "ayam-gulai", "bawal", "cincang", "dendeng", "dorokdok", "hemat-bakar", "hemat-goreng", "hemat-gulai", "ikan-bakar", "kembung", "kerupuk-kulit", "kerupuk-putih", "kopi", "lele", "nutrisari", "perkedel", "peyek", "rendang", "sayur-kuah", "susu", "teh-botol", "teh-pucuk", "telur-balado", "telur-bulat", "telur-dadar", "tempe-balado", "tongkol", "tunjang", "usus"]), fotoMenu = (m) => m.foto || (FOTO0.has(m.id) ? "foto/" + m.id + ".jpg?v=1" : "");
 const ringkasIsi = (t) => t.items.map((i) => i.qty > 1 ? "".concat(i.nama, " \xD7 ").concat(i.qty) : i.nama).join(" + "), KATEGORI = [["lauk", "Menu Utama"], ["paket", "Paket Hemat"], ["tambahan", "Tambahan"], ["minuman", "Minuman"]], TONE = { lauk: ["#FFC994", "#FF9A8F", "#F5B0CC", "#D4BDF3"], paket: ["#E6D8F5"], tambahan: ["#FFE3C8"], minuman: ["#FCE1EC"] }, JENIS = { makan: "Makan sini", bungkus: "Bungkus", nasibox: "Nasi box" }, MENU0 = [
   ["tunjang", "Tunjang", "lauk", 3e4, 25e3],
   ["ikan-bakar", "Ikan Bakar", "lauk", 18e3, 12e3],
@@ -658,16 +763,67 @@ const ringkasIsi = (t) => t.items.map((i) => i.qty > 1 ? "".concat(i.nama, " \xD
   porsiHari: 0,
   lastBackup: null,
   kakiResi: "Terima kasih, salamaik makan!",
-  pin: "1234"
+  pin: "1234",
+  tema: "ungu",
+  qrisOtomatis: !1
 };
 let idb = null;
 /* ===== Sinkron database toko (Firebase). Bila tidak aktif, semua tetap di IndexedDB HP ini. ===== */
-const CL = { on: false, api: null, kode: null, siap: false, kotor: new Set(), pending: 0, err: null, awal: {}, awalServer: false,
-  m: { meta: new Map(), menu: new Map(), tx: new Map(), keluar: new Map(), hari: new Map() } };
+const CL = { on: false, api: null, kode: null, siap: false, base: {}, kotor: new Set(), pending: 0, err: null, awal: {}, awalServer: false,
+  m: { meta: new Map(), menu: new Map(), tx: new Map(), keluar: new Map(), hari: new Map(), qris: new Map() } };
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
   lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
   jsonOf = (v) => JSON.stringify(v === void 0 ? null : v),
   kunciDari = (n, v) => n === "hari" ? v.tanggal : n === "meta" ? v.k : v.id;
+/* Gabung perubahan lokal ke versi terbaru dari HP lain: hanya bagian yang diubah HP ini yang ditimpa. */
+const PJ = (j) => { try { return j ? JSON.parse(j) : null; } catch (e) { return null; } }, JS = (v) => JSON.stringify(v === void 0 ? null : v);
+function gabungObj(base, lokal, remote) {
+  base = base || {}, remote = remote || {};
+  const out = Object.assign({}, remote);
+  Object.keys(lokal || {}).forEach((k) => { JS(lokal[k]) !== JS(base[k]) && (out[k] = lokal[k]); });
+  Object.keys(base).forEach((k) => { !(k in (lokal || {})) && JS(base[k]) === JS(remote[k]) && delete out[k]; });
+  return out;
+}
+function gabungArr(base, lokal, remote) {
+  base = base || [], remote = remote || [];
+  const bm = new Map(base.map((x) => [x.id, x])), lm = new Map((lokal || []).map((x) => [x.id, x])), out = [];
+  remote.forEach((r) => {
+    const b = bm.get(r.id), l = lm.get(r.id);
+    if (b && !l) return;
+    out.push(l ? b ? gabungObj(b, l, r) : Object.assign({}, r, l) : r);
+  });
+  (lokal || []).forEach((l) => { out.some((x) => x.id === l.id) || bm.has(l.id) || out.push(l); });
+  return out;
+}
+const GABUNG = { set: gabungObj, perangkat: gabungObj, bahan: gabungArr };
+/* Bagian yang berubah, dikirim per kolom (f.<kunci>) supaya dua HP yang mengubah hal berbeda tidak saling menimpa di server. */
+function bedaKolom(k, base, val) {
+  const f = {};
+  if (k === "bahan") {
+    const bm = new Map((base || []).map((x) => [x.id, x])), vm = new Map((val || []).map((x) => [x.id, x]));
+    vm.forEach((x, id) => JS(x) !== JS(bm.get(id)) && (f[id] = JS(x))), bm.forEach((x, id) => vm.has(id) || (f[id] = null));
+  } else {
+    base = base || {}, val = val || {};
+    Object.keys(val).forEach((x) => JS(val[x]) !== JS(base[x]) && (f[x] = JS(val[x]))), Object.keys(base).forEach((x) => x in val || (f[x] = null));
+  }
+  return f;
+}
+/* Susun nilai meta dari dokumen server: j (utuh) lalu ditimpa f (per kolom). */
+function bacaMeta(k, data) {
+  if (!data.f || !GABUNG[k]) return data.j;
+  const v = PJ(data.j);
+  if (k === "bahan") {
+    const arr = (Array.isArray(v) ? v : []).slice();
+    Object.entries(data.f).forEach(([id, j]) => { const i = arr.findIndex((x) => x.id === id); j == null ? i >= 0 && arr.splice(i, 1) : i >= 0 ? arr[i] = PJ(j) : arr.push(PJ(j)); });
+    return JS(arr);
+  }
+  const o = Object.assign({}, v || {});
+  Object.entries(data.f).forEach(([x, j]) => { j == null ? delete o[x] : o[x] = PJ(j); });
+  return JS(o);
+}
+function terapkanMetaLokal(k, v) {
+  k === "set" ? S.set = __spreadValues(__spreadValues({}, SET0), v) : k === "bahan" ? S.bahan = v : k === "perangkat" && (S.perangkat = v);
+}
 function cloudTulis(ops) {
   if (!ops.length) return Promise.resolve(!0);
   CL.pending++, renderSync();
@@ -680,9 +836,14 @@ function cloudPut(n, arr) {
   const ops = [];
   arr.forEach((v) => {
     if (n === "meta") {
-      const j = jsonOf(v.v);
+      if (GABUNG[v.k] && CL.base[v.k] !== void 0) {
+        const g = GABUNG[v.k](PJ(CL.base[v.k]), v.v, PJ(CL.m.meta.get(v.k)));
+        JS(g) !== JS(v.v) && terapkanMetaLokal(v.k, g), v = { k: v.k, v: g };
+      }
+      const j = jsonOf(v.v), f = GABUNG[v.k] ? bedaKolom(v.k, PJ(CL.base[v.k]), v.v) : null;
+      GABUNG[v.k] && (CL.base[v.k] = j);
       if (CL.m.meta.get(v.k) === j) return;
-      CL.m.meta.set(v.k, j), ops.push({ c: "meta", id: v.k, j });
+      CL.m.meta.set(v.k, j), ops.push(f && Object.keys(f).length ? { c: "meta", id: v.k, j, f } : { c: "meta", id: v.k, j });
     } else if (n === "tx") {
       const j = jsonOf(v), o = CL.m.tx.get(v.id);
       if (o && o.j === j) return;
@@ -732,35 +893,57 @@ function terimaCloud(c, changes, fromCache) {
   let ubah = !1;
   changes.forEach(({ type, id, data }) => {
     if (c === "txd") {
-      const isi = type === "removed" ? {} : data.t || {};
+      const isi = Object.assign({}, type === "removed" ? {} : data.t || {});
+      Object.keys(isi).forEach((tid) => {
+        const o = CL.m.tx.get(tid), inc = PJ(isi[tid]), lo = o && PJ(o.j);
+        lo && inc && lo.status !== "pending" && inc.status === "pending" && (CL.tolak = CL.tolak || [], CL.tolak.push({ tid, doc: id, o }), delete isi[tid]);
+      });
       CL.m.tx.forEach((o, tid) => { o.tanggal === id && !(tid in isi) && (CL.m.tx.delete(tid), ubah = !0); });
       Object.entries(isi).forEach(([tid, j]) => {
         const o = CL.m.tx.get(tid);
         (!o || o.j !== j) && (CL.m.tx.set(tid, { tanggal: id, j }), ubah = !0);
       });
+      (data.t ? Object.keys(data.t) : []).forEach((tid) => { !(tid in isi) && CL.m.tx.get(tid) && CL.m.tx.get(tid).tanggal === id && 0; });
+    } else if (c === "qris") {
+      /* dokumen dari HP pembaca notifikasi berisi {token, teks}; setelah diproses berisi {j} */
+      const j = type === "removed" ? null : data.j || JSON.stringify({ teks: data.teks || "", nominal: nominalDari(data.teks), dibuat: isoNow() });
+      j === null ? CL.m.qris.delete(id) && (ubah = !0) : CL.m.qris.get(id) !== j && (CL.m.qris.set(id, j), ubah = !0, !data.j && simpanQris(id, JSON.parse(j)));
     } else {
       const map = CL.m[c];
-      type === "removed" ? map.has(id) && (map.delete(id), ubah = !0) : map.get(id) !== data.j && (map.set(id, data.j), ubah = !0);
+      const dj = c === "meta" ? bacaMeta(id, data) : data.j;
+      type === "removed" ? map.has(id) && (map.delete(id), ubah = !0) : map.get(id) !== dj && (map.set(id, dj), ubah = !0);
     }
   });
+  if (CL.tolak && CL.tolak.length) {
+    const ops = [];
+    CL.tolak.forEach(({ tid, doc, o }) => { doc !== o.tanggal && ops.push({ c: "txd", id: doc, f: tid, del: !0 }), ops.push({ c: "txd", id: o.tanggal, f: tid, j: o.j }); }), CL.tolak = [], cloudTulis(ops);
+  }
   CL.awal[c] = !0, c === "meta" && !fromCache && (CL.awalServer = !0);
   if (ubah) CL.siap ? (terapkanCloud(c), renderNanti()) : CL.kotor.add(c);
   CL.cekAwal && CL.cekAwal();
 }
 function terapkanCloud(c) {
   if (c === "txd") {
+    setTimeout(prosesQris, 300);
     const ids = new Set(S.tx.map((t) => t.id));
     S.tx = cloudAll("tx");
     S.lastId && !S.tx.some((t) => t.id === S.lastId) && ids.has(S.lastId) && (S.lastId = null);
+  } else if (c === "qris") {
+    terapkanQris(), setTimeout(prosesQris, 300);
+    return;
   } else if (c === "keluar") S.keluar = cloudAll("keluar");
   else if (c === "hari") S.hari = cloudAll("hari");
   else if (c === "menu") {
     S.menu = cloudAll("menu").sort((a, b) => (a.urut || 0) - (b.urut || 0)).map((m) => (delete m.urut, m)), perbaruiModal();
     S.cart.items = S.cart.items.filter((i) => menuById(i.id));
   } else if (c === "meta") {
-    const g = (k) => CL.m.meta.has(k) ? JSON.parse(CL.m.meta.get(k)) : void 0, st = g("set");
-    st && (S.set = __spreadValues(__spreadValues({}, SET0), st));
-    g("bahan") && (S.bahan = g("bahan")), g("overhead") && (S.overhead = g("overhead")), g("hargaAyam") && (S.hargaAyam = g("hargaAyam"));
+    const g = (k) => CL.m.meta.has(k) ? JSON.parse(CL.m.meta.get(k)) : void 0, gab = (k, lokal) => {
+      const rj = CL.m.meta.get(k);
+      if (rj === void 0) return;
+      const base = PJ(CL.base[k]), beda = CL.base[k] !== void 0 && lokal !== void 0 && JS(lokal) !== CL.base[k];
+      terapkanMetaLokal(k, beda ? GABUNG[k](base, lokal, PJ(rj)) : PJ(rj)), beda || (CL.base[k] = rj);
+    };
+    gab("set", S.set), gab("bahan", S.bahan), S.bahan && lengkapiBahan(), gab("perangkat", S.perangkat), g("overhead") && (S.overhead = g("overhead")), g("hargaAyam") && (S.hargaAyam = g("hargaAyam"));
     g("aktif") && (S.aktif = g("aktif")), S.contoh = !!g("contoh"), perbaruiModal();
   }
 }
@@ -911,7 +1094,18 @@ function buatContoh() {
 const hariIni = () => {
   var _a;
   return ((_a = S.aktif) == null ? void 0 : _a.tanggal) || jkt().tanggal;
-}, nomorBerikut = () => { const h = S.tx.filter((t) => t.tanggal === hariIni()), mx = h.reduce((a, t) => Math.max(a, parseInt(String(t.nomor || "").replace(/\D/g, ""), 10) || 0), 0); return "A-".concat(String(Math.max(h.length, mx) + 1).padStart(3, "0")); };
+}, nomorBerikut = () => { const P = hurufHP() + "-", h = S.tx.filter((t) => (t.tanggal === hariIni() || t.status === "pending") && String(t.nomor || "").startsWith(P)), mx = h.reduce((a, t) => Math.max(a, parseInt(String(t.nomor || "").slice(P.length), 10) || 0), 0); return P.concat(String(mx + 1).padStart(3, "0")); };
+/* Tiap HP punya huruf sendiri (A, B, C, ...) supaya nomor pesanan tidak bentrok antar-HP, juga saat offline. */
+const DEV = (() => { let d = lsGet("pg-dev"); return d || (d = "d" + Math.random().toString(36).slice(2, 10), lsSet("pg-dev", d)), d; })(),
+  hurufHP = () => CL.on && S.perangkat && S.perangkat[DEV] || "A";
+function notaHP() {
+  return '<p class="small muted">Kode HP ini: <b>' + hurufHP() + "</b>. Nomor pesanan dari HP ini " + hurufHP() + "-001, " + hurufHP() + "-002, dst. HP lain memakai huruf lain supaya nomor tidak bentrok.</p>";
+}
+function daftarPerangkat() {
+  if (!CL.on || S.perangkat && S.perangkat[DEV]) return;
+  const p = Object.assign({}, S.perangkat || {}), pakai = new Set(Object.values(p)), H = "ABCDEFGHJKLMNPQRSTUVWXYZ".split("").find((c) => !pakai.has(c)) || "Z";
+  p[DEV] = H, S.perangkat = p, saveMeta("perangkat", p);
+}
 async function tutupHariOtomatis(tanggal) {
   var _a, _b, _c;
   const ada = S.hari.find((h) => h.tanggal === tanggal);
@@ -1020,16 +1214,25 @@ const narrow = (w) => window.matchMedia("(max-width:".concat(w, "px)")).matches,
   riwayat: '<path d="M7 4h10v16l-2.5-1.5L12 20l-2.5-1.5L7 20z"/><path d="M10 9h4M10 13h4"/>',
   keluar: '<path d="M4 7h16v12H4z"/><path d="M4 11h16"/><path d="M12 15h4"/>',
   bag: '<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 016 0"/>'
-}, svg = (k, s = 22) => '<svg width="'.concat(s, '" height="').concat(s, '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">').concat(ICON[k], "</svg>"), TABS = [["kasir", "Kasir"], ["hari", "Hari Ini"], ["laris", "Menu Laris"], ["untung", "Untung"], ["keluar", "Pengeluaran"], ["riwayat", "Riwayat"]], JUDUL = { kasir: "Kasir", bayar: "Pembayaran", resi: "Resi", hari: "Hari Ini", laris: "Menu Laris", untung: "Untung", keluar: "Pengeluaran", riwayat: "Riwayat", profil: "Profil toko" };
+}, svg = (k, s = 22) => '<svg width="'.concat(s, '" height="').concat(s, '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">').concat(ICON[k], "</svg>"), TABS = [["kasir", "Kasir"], ["hari", "Hari Ini"], ["laris", "Menu Laris"], ["untung", "Untung"], ["keluar", "Stok & Belanja"], ["riwayat", "Riwayat"]], JUDUL = { kasir: "Kasir", bayar: "Pembayaran", resi: "Resi", hari: "Hari Ini", laris: "Menu Laris", untung: "Untung", keluar: "Stok & Belanja", riwayat: "Riwayat", profil: "Profil toko" };
+function panelTema() {
+  const cur = (TEMA.find((x) => x[0] === S.set.tema) || TEMA[0])[0];
+  return '<h2 style="margin-top:var(--s5)">Tema warna</h2><p class="small muted">Berlaku untuk semua HP yang memakai kode toko ini.</p><div class="temas" role="group" aria-label="Tema warna">'.concat(TEMA.map(([id, nama, sw]) => '<button class="'.concat(cur === id ? "on" : "", '" data-a="tema" data-v="').concat(id, '" aria-pressed="').concat(cur === id, '"><span class="sw">').concat(sw.map((c) => '<i style="background:' + c + '"></i>').join(""), "</span>").concat(esc(nama)).concat(cur === id ? " \u2713" : "", "</button>")).join(""), "</div>");
+}
+function panelQris() {
+  const on = !!S.set.qrisOtomatis, cfg = window.FIREBASE_CONFIG || {}, url = "https://firestore.googleapis.com/v1/projects/".concat(cfg.projectId || "PROJECT", "/databases/(default)/documents/toko/").concat(CL.kode || "KODE-TOKO", "/qris?key=").concat(cfg.apiKey || "API_KEY"), body = '{"fields":{"token":{"stringValue":"'.concat(S.set.qrisToken || "TOKEN", '"},"teks":{"stringValue":"[notification]"}}}'), pre = (x) => '<pre style="white-space:pre-wrap;word-break:break-all;background:var(--bg);padding:var(--s2);border-radius:8px;font:12px/1.4 var(--mono);margin:0;user-select:all">' + esc(x) + "</pre>";
+  return '<h2 style="margin-top:var(--s5)">QRIS otomatis (GoPay Merchant)</h2><p class="small muted">Saat notifikasi \u201Cuang masuk\u201D muncul di HP Android yang login GoPay Merchant, pesanan \u201CMenunggu QRIS\u201D dengan nominal yang sama otomatis lunas. Pembeli bayar sesuai harga, tanpa tambahan.</p><div class="row" style="justify-content:space-between"><span>Aktifkan</span><button class="switch '.concat(on ? "on" : "", '" role="switch" aria-checked="').concat(on, '" data-a="qrisAktif" aria-label="QRIS otomatis"></button></div>').concat(on ? '<details><summary class="small" style="cursor:pointer;font-weight:600">Cara setel di HP Android (MacroDroid)</summary><ol class="small" style="padding-left:18px;display:flex;flex-direction:column;gap:6px"><li>Install <b>MacroDroid</b> dari Play Store di HP yang login GoPay Merchant. Beri izin <b>akses notifikasi</b> dan matikan penghemat baterai untuk MacroDroid.</li><li>Buat macro baru. Pemicu: <b>Notifikasi diterima</b> \u2192 aplikasi <b>GoPay Merchant</b> (atau GoBiz), teks berisi <b>Rp</b>.</li><li>Aksi: <b>HTTP Request</b>, metode <b>POST</b>, alamat:' + pre(url) + "</li><li>Isi (body) JSON, ganti <code>[notification]</code> dengan variabel teks notifikasi di MacroDroid:" + pre(body) + "</li><li>Tambahkan satu aturan di Firebase Console \u2192 Firestore \u2192 Rules (lihat PANDUAN-FIREBASE.md bagian QRIS otomatis).</li></ol></details>" + '<label class="field">Uji coba: tempel teks notifikasi<input id="qrUji" placeholder="Pembayaran Rp25.000 berhasil diterima"></label><button class="btn sm" data-a="ujiQris">Uji baca nominal</button><p class="small muted">Token rahasia: <code>' + esc(S.set.qrisToken || "") + "</code>. Jangan dibagikan.</p>" : "");
+}
 function renderHeader() {
   var _a;
+  terapkanTema();
   const j = jkt(), ramai = isRamai(j.jam, S.set.ramai), tabOn = S.view === "bayar" || S.view === "resi" ? "kasir" : S.view;
   $("#hdr").innerHTML = '\n    <button class="logo '.concat(S.view === "profil" ? "on" : "", '" data-a="go" data-v="profil" aria-label="Profil toko dan pengaturan">PG</button>\n    <span class="title-m">').concat(JUDUL[S.view] || "", '</span>\n    <nav class="tabs" aria-label="Menu utama">').concat(TABS.map(([v, l]) => '<button class="tab '.concat(tabOn === v ? "on" : "", '" data-a="go" data-v="').concat(v, '" ').concat(tabOn === v ? 'aria-current="page"' : "", ">").concat(l, "</button>")).join(""), '</nav>\n    <div class="hdr-r">\n      ').concat((() => {
     if (CL.on) return chipSync();
     if (!S.tx.some((t) => !t.contoh)) return "";
     const lb = S.set.lastBackup, hr = lb ? Math.floor((noon(hariIni()) - noon(lb.slice(0, 10))) / 864e5) : null;
     return hr == null || hr >= 3 ? '<button class="chip warn" data-a="profilTab" data-v="data" title="Data hanya ada di tablet ini">! <span class="hide-m">'.concat(hr == null ? "Belum pernah dicadangkan" : "Cadangan ".concat(hr, " hari lalu"), '</span><span class="sr">cadangan</span></button>') : "";
-  })(), "\n      ").concat(S.contoh ? '<button class="chip warn" data-a="profilTab" data-v="data" title="Berisi data contoh 30 hari. Kelola di Profil \u2192 Data">! <span class="hide-m">Data </span>contoh</button>' : "", "\n      ").concat(ramai ? '<span class="chip info" title="Jam ramai">\u25CF <span class="hide-m">Jam </span>ramai</span>' : "", "\n      ").concat(((_a = S.aktif) == null ? void 0 : _a.status) === "tutup" ? '<span class="chip mute">Toko tutup</span>' : "", '\n      <div class="clock" aria-label="Waktu sekarang"><b id="clk">').concat(j.hh, ".").concat(j.mm, "</b><span>").concat(esc(hariPanjang(j.tanggal)), "</span></div>\n    </div>"), $("#bnav").innerHTML = TABS.map(([v, l]) => '<button class="'.concat(tabOn === v ? "on" : "", '" data-a="go" data-v="').concat(v, '" ').concat(tabOn === v ? 'aria-current="page"' : "", ">").concat(svg(v), "<span>").concat(l, "</span></button>")).join("");
+  })(), "\n      ").concat(S.contoh ? '<button class="chip warn" data-a="profilTab" data-v="data" title="Berisi data contoh 30 hari. Kelola di Profil \u2192 Data">! <span class="hide-m">Data </span>contoh</button>' : "", "\n      ").concat(ramai ? '<span class="chip info" title="Jam ramai">\u25CF <span class="hide-m">Jam </span>ramai</span>' : "", "\n      ").concat(((_a = S.aktif) == null ? void 0 : _a.status) === "tutup" ? '<span class="chip mute">Toko tutup</span>' : "", '\n      <div class="clock" aria-label="Waktu sekarang"><b id="clk">').concat(j.hh, ".").concat(j.mm, "</b><span>").concat(esc(hariPanjang(j.tanggal)), "</span></div>\n    </div>"), $("#bnav").innerHTML = TABS.map(([v, l]) => '<button class="'.concat(tabOn === v ? "on" : "", '" data-a="go" data-v="').concat(v, '" ').concat(tabOn === v ? 'aria-current="page"' : "", ">").concat(svg(v), "<span>").concat(v === "keluar" ? "Stok" : l, "</span></button>")).join("");
 }
 function renderStrip() {
   var _a;
@@ -1039,7 +1242,9 @@ function renderStrip() {
     h = '<button class="strip" data-a="go" data-v="hari">\n      '.concat(last ? "<b>\u2713 ".concat(esc(last.nomor), " tersimpan \xB7 ").concat(rp(last.total), " ").concat(metodeLabel(last.metode), "</b>") : "<b>Hari dibuka ".concat((_a = S.aktif) != null && _a.dibuka ? jamMenit(S.aktif.dibuka) : "", " WIB</b>"), '\n      <span class="num">Hari ini ').concat(rs.jumlah, " transaksi \xB7 ").concat(rp(rs.total), '</span><span class="go">Lihat Hari Ini \u2192</span></button>');
   }
   const pd = S.view === "kasir" ? pendingList() : [];
-  pd.length && (h += '<div style="display:flex;gap:var(--s2);overflow-x:auto;padding:var(--s2) var(--s4);background:var(--purple-t)" role="list" aria-label="Pesanan belum dibayar"><b class="small" style="align-self:center;white-space:nowrap">Belum bayar ('.concat(pd.length, '):</b>').concat(pd.map((t) => '<button class="chip '.concat(S.pendingId === t.id ? "info" : "warn", '" role="listitem" style="white-space:nowrap;cursor:pointer" data-a="bukaPending" data-v="').concat(esc(t.id), '">').concat(esc(t.nomor)).concat(t.meja ? " \xB7 Meja " + esc(t.meja) : "", " \xB7 ").concat(rp(t.total), "</button>")).join(""), "</div>"));
+  pd.length && (h += '<div style="display:flex;gap:var(--s2);overflow-x:auto;padding:var(--s2) var(--s4);background:var(--purple-t)" role="list" aria-label="Pesanan belum dibayar"><b class="small" style="align-self:center;white-space:nowrap">Belum bayar ('.concat(pd.length, '):</b>').concat(pd.map((t) => '<button class="chip '.concat(S.pendingId === t.id || t.qrisTunggu ? "info" : "warn", '" role="listitem" style="white-space:nowrap;cursor:pointer" data-a="').concat(t.qrisTunggu ? "qrisPending" : "bukaPending", '" data-v="').concat(esc(t.id), '">').concat(t.qrisTunggu ? "QRIS \u23F3 " : "").concat(esc(t.nomor)).concat(t.meja ? " \xB7 Meja " + esc(t.meja) : "", " \xB7 ").concat(rp(t.total), "</button>")).join(""), "</div>"));
+  const ql = S.view === "kasir" ? qrisLepas() : [];
+  ql.length && (h += '<div style="display:flex;gap:var(--s2);overflow-x:auto;padding:var(--s2) var(--s4);background:var(--coral-t)"><b class="small" style="align-self:center;white-space:nowrap">QRIS masuk belum cocok:</b>'.concat(ql.map((q) => '<button class="chip warn" style="white-space:nowrap;cursor:pointer" data-a="qrisLepas" data-v="'.concat(esc(q.id), '">').concat(rp(q.nominal || nominalDari(q.teks)), "</button>")).join(""), "</div>"));
   $("#strip").innerHTML = h;
 }
 function renderCartbar() {
@@ -1076,14 +1281,14 @@ async function migrasiMenuV2() {
     const m = Object.assign({}, m0, { resep: (RESEP0[m0.id] || []).map(([bahanId, qty]) => ({ bahanId, qty })) }), o = lama.find((x) => !pakai.has(x.id) && (MENU_LAMA_ID.includes(x.id) ? ALIAS[x.id] === m0.id : norm(x.nama) === norm(m0.nama)));
     return o && (pakai.add(o.id), o.foto && (m.foto = o.foto, m.diubahFoto = o.diubahFoto)), m;
   }), sisa = lama.filter((x) => !pakai.has(x.id) && !MENU_LAMA_ID.includes(x.id) && !baru.some((b) => b.id === x.id)).map((x) => Object.assign({}, x, { kat: KATEGORI.some(([k]) => k === x.kat) ? x.kat : "tambahan" }));
-  S.menu = baru.concat(sisa), S.bahan = BAHAN0.map((b) => __spreadValues({}, b)), S.overhead = OVERHEAD0.map((o) => __spreadValues({}, o)), S.set.ayamPatokan = 33e3, S.set.potong = 8, S.kat = "lauk";
+  S.menu = baru.concat(sisa), S.bahan = BAHAN0.map((b) => __spreadValues({}, b)).concat(BAHAN_STOK0.map((b) => __spreadValues({}, b))), S.overhead = OVERHEAD0.map((o) => __spreadValues({}, o)), S.set.ayamPatokan = 33e3, S.set.potong = 8, S.kat = "lauk";
   await saveMeta("bahan", S.bahan), await saveMeta("overhead", S.overhead), await saveMeta("set", S.set), await saveMeta("resepV1", !0), await saveMeta("menuV2", !0);
 }
 function vKasir() {
   var _a;
   const q = S.cari.trim().toLowerCase(), aktif = S.menu.filter((m) => m.aktif), list = q ? aktif.filter((m) => m.nama.toLowerCase().includes(q)) : aktif.filter((m) => m.kat === S.kat), top = terlarisIds(), today = hariIni(), cards = list.map((m) => {
     const inCart = S.cart.items.find((x) => x.id === m.id), tag = m.diubah && m.diubah >= addDays(today, -7) ? '<span class="tag warn">Harga baru</span>' : top.has(m.id) ? '<span class="tag">\u2605 Terlaris</span>' : "";
-    const inTn = m.nasi && S.cart.items.find((x) => x.id === m.id + TN), isi = '<span class="pic" '.concat(m.foto ? 'style="background-image:url('.concat(m.foto, ')"') : "", ">").concat(m.foto ? "" : '<span class="ini" aria-hidden="true">'.concat(inisial(m.nama), "</span>")).concat(tag).concat(inCart ? '<span class="q">'.concat(inCart.qty, "</span>") : "", '</span>\n      <span class="info"><span class="nm clamp2">').concat(esc(m.nama), '</span><span class="hg">').concat(rp(m.harga)).concat(m.nasi ? ' <span class="small muted" style="font-weight:500">pakai nasi</span>' : "", "</span></span>"), lbl = 'title="'.concat(esc(m.nama), " \xB7 ").concat(rp(m.harga), '" aria-label="Tambah ').concat(esc(m.nama)).concat(m.nasi ? " pakai nasi" : "", ", ").concat(rp(m.harga)).concat(inCart ? ", sudah ".concat(inCart.qty, " di pesanan") : "", '"');
+    const inTn = m.nasi && S.cart.items.find((x) => x.id === m.id + TN), isi = '<span class="pic" '.concat(fotoMenu(m) ? 'style="background-image:url('.concat(fotoMenu(m), ')"') : "", ">").concat(fotoMenu(m) ? "" : '<span class="ini" aria-hidden="true">'.concat(inisial(m.nama), "</span>")).concat(tag).concat(inCart ? '<span class="q">'.concat(inCart.qty, "</span>") : "", '</span>\n      <span class="info"><span class="nm clamp2">').concat(esc(m.nama), '</span><span class="hg">').concat(rp(m.harga)).concat(m.nasi ? ' <span class="small muted" style="font-weight:500">pakai nasi</span>' : "", "</span></span>"), lbl = 'title="'.concat(esc(m.nama), " \xB7 ").concat(rp(m.harga), '" aria-label="Tambah ').concat(esc(m.nama)).concat(m.nasi ? " pakai nasi" : "", ", ").concat(rp(m.harga)).concat(inCart ? ", sudah ".concat(inCart.qty, " di pesanan") : "", '"');
     return m.nasi ? '<div class="mcard nasi '.concat(inCart || inTn ? "on" : "", '"><button class="mmain" data-a="add" data-id="').concat(m.id, '" ').concat(lbl, ">").concat(isi, '</button><button class="tn ').concat(inTn ? "on" : "", '" data-a="add" data-id="').concat(m.id + TN, '" aria-label="Tambah ').concat(esc(m.nama), " tanpa nasi, ").concat(rp(m.hargaTanpa || 0)).concat(inTn ? ", sudah ".concat(inTn.qty, " di pesanan") : "", '"><span>Tanpa nasi</span><b>').concat(inTn ? '<span class="tq">'.concat(inTn.qty, "\xD7</span> ") : "").concat(rp(m.hargaTanpa || 0), "</b></button></div>") : '<button class="mcard '.concat(inCart ? "on" : "", '" data-a="add" data-id="').concat(m.id, '" ').concat(lbl, ">").concat(isi, "</button>");
   }).join(""), total = cartTotal(), rows = S.cart.items.map((it) => {
     const m = menuById(it.id);
@@ -1104,7 +1309,7 @@ function vBayar() {
     const st = dib ? p.cukup ? "" : "bad" : "idle";
     body = '<div class="paygrid"><div class="stack" style="gap:var(--s3)">\n      <div class="recv"><span class="label">Uang diterima</span><b>'.concat(rp(dib), '</b></div>\n      <div class="quick" role="group" aria-label="Nominal cepat">').concat(tombolUangCepat(total).map((v) => '<button class="'.concat(dib === v ? "on" : "", '" data-a="cepat" data-v="').concat(v, '" aria-pressed="').concat(dib === v, '">').concat(v === total ? "Uang pas" : rp(v), "</button>")).join(""), '</div>\n      <div class="change ').concat(st, '" aria-live="polite"><span class="label" style="color:inherit">').concat(st === "bad" ? "! Uang kurang" : "Kembalian", "</span>\n        <b>").concat(rp(st === "bad" ? p.kurang : p.kembalian), "</b>\n        ").concat(p.cukup && dib ? "<span>Ucapkan: \u201C".concat(esc(p.kalimat), "\u201D</span>").concat(p.kembalian ? '<span class="small">Pecahan: '.concat(p.pecahan, "</span>") : "") : '<span class="small">'.concat(st === "bad" ? "Tambah nominal atau pilih tombol cepat." : "Ketik nominal atau pilih tombol cepat.", "</span>"), '</div>\n    </div><div class="numpad" role="group" aria-label="Papan angka">').concat(["1", "2", "3", "4", "5", "6", "7", "8", "9", "000", "0", "\u232B"].map((k) => '<button data-a="key" data-v="'.concat(k, '" aria-label="').concat(k === "\u232B" ? "Hapus satu angka" : k, '">').concat(k, "</button>")).join(""), "</div></div>\n    ").concat(dib > total ? ck("disebut", "Kembalian sudah disebut &amp; diserahkan") : "");
   } else if (b.metode === "qris")
-    body = '<p class="muted">Minta pelanggan scan QRIS di meja kasir. Notifikasi kadang tidak berbunyi, jadi cek layar HP pelanggan sebelum ia pergi:</p>\n      <div>'.concat(ck("toko", "Nama toko benar: ".concat(esc(S.set.namaToko)))).concat(ck("nominal", "Nominal tepat ".concat(rp(total)))).concat(ck("berhasil", "Status \u201CBerhasil\u201D di HP pelanggan"), '</div>\n      <p class="note">Semua QRIS dicocokkan lagi dengan riwayat merchant saat Tutup Hari.</p>');
+    body = '<p class="muted">Minta pelanggan scan QRIS di meja kasir. Notifikasi kadang tidak berbunyi, jadi cek layar HP pelanggan sebelum ia pergi:</p>\n      <div>'.concat(ck("toko", "Nama toko benar: ".concat(esc(S.set.namaToko)))).concat(ck("nominal", "Nominal tepat ".concat(rp(total)))).concat(ck("berhasil", "Status \u201CBerhasil\u201D di HP pelanggan"), '</div>\n      <p class="note">Semua QRIS dicocokkan lagi dengan riwayat merchant saat Tutup Hari.</p>\n      <button class="btn" style="width:100%" data-a="simpanPending" data-v="qris">Tunggu notifikasi GoPay, layani pembeli lain dulu</button>\n      <p class="small muted">Pesanan masuk daftar \u201CMenunggu QRIS\u201D. ').concat(S.set.qrisOtomatis && CL.on ? "Otomatis lunas saat notifikasi GoPay dengan nominal yang sama masuk." : "Ketuk pesanannya lalu \u201CSudah masuk\u201D setelah notifikasi GoPay berbunyi.", "</p>");
   else {
     const hp = hitungPatungan(total, b), urut = b.mode !== "rata", orangBtn = (u) => Array.from({ length: b.orang }, (_, o) => '<button class="pc '.concat(b.milik[u.key] === o ? "on" : "", '" data-a="milik" data-v="').concat(esc(u.key), "|").concat(o, '" aria-pressed="').concat(b.milik[u.key] === o, '" aria-label="').concat(esc(u.nama), " milik orang ").concat(o + 1, '">').concat(o + 1, "</button>")).join("");
     body = '<div class="seg" role="group" aria-label="Cara membagi"><button class="'.concat(urut ? "on" : "", '" data-a="modePat" data-v="pesanan" aria-pressed="').concat(urut, '">Sesuai pesanan</button><button class="').concat(urut ? "" : "on", '" data-a="modePat" data-v="rata" aria-pressed="').concat(!urut, '">Bagi rata</button></div>\n      <div class="row"><b>Jumlah orang</b><div class="stepper"><button class="qb" data-a="orang" data-v="-1" aria-label="Kurangi jumlah orang">\u2212</button><b style="font-size:22px;min-width:40px">').concat(b.orang, '</b><button class="qb p" data-a="orang" data-v="1" aria-label="Tambah jumlah orang">+</button><span class="muted">orang</span></div></div>\n      ').concat(urut ? '<p class="small muted" style="margin:0">Ketuk nomor orang yang memesan tiap menu.</p><div class="patlist">'.concat(unitPatungan(S.cart.items).map((u) => '<div class="patrow"><span style="min-width:0"><b class="clamp2" style="font-weight:600">'.concat(esc(u.nama), '</b><span class="small muted num">').concat(rp(u.harga), '</span></span><div class="pchips" role="group" aria-label="Pemesan ').concat(esc(u.nama), '">').concat(orangBtn(u), "</div></div>")).join(""), "</div>") : "", '\n      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--s2)">').concat(hp.per.map((x, i) => '<div style="background:var(--bg);border-radius:var(--r-md);padding:var(--s3) var(--s4)"><span class="small muted">Orang '.concat(i + 1, '</span><br><b class="num" style="font-size:18px">').concat(rp(x.total), "</b>").concat((() => { const q = (b.metOrang || {})[i] === "qris"; return '<div class="seg" role="group" aria-label="Cara bayar orang ' + (i + 1) + '" style="margin-top:6px"><button class="' + (q ? "" : "on") + '" data-a="metOrang" data-v="' + i + '|tunai" aria-pressed="' + !q + '">Tunai</button><button class="' + (q ? "on" : "") + '" data-a="metOrang" data-v="' + i + '|qris" aria-pressed="' + q + '">QRIS</button></div>'; })()).concat(urut && x.isi.length ? '<br><span class="small muted">'.concat(esc(x.isi.join(", ")), "</span>") : "", "</div>")).join(""), "</div>\n      ").concat(urut && hp.belum ? '<p class="note warn" style="margin:0">'.concat(hp.belum, " menu belum dipilih pemesannya (").concat(rp(hp.sisa), ').</p>') : "", '<p class="note">Tiap orang boleh bayar tunai atau QRIS.').concat(urut ? "" : " Sisa pembulatan masuk ke orang pertama.", "</p>\n      ").concat(ck("patungan", "Semua bagian sudah dibayar"));
@@ -1118,14 +1323,18 @@ function vResi() {
   return '<div class="page" data-keep="page-resi"><div class="cols side">\n    <section class="panel dark">\n      <div class="ph"><h2>Resi '.concat(esc(t.nomor), '</h2><span class="chip ok">\u2713 Lunas</span></div>\n      <div class="paper">').concat(esc(resiTeks(t, S.set)), '</div>\n    </section>\n    <div class="stack order-first">\n      <section class="panel">\n        <div class="ph"><h2>Kirim resi ke pelanggan</h2><span class="small muted">Pilih salah satu</span></div>\n        <div class="opts" role="group" aria-label="Pilihan resi">').concat(opts.map(([k, ic, tl, d]) => '<button class="opt '.concat(t.resi === k ? "on" : "", '" data-a="resi" data-v="').concat(k, '" aria-pressed="').concat(t.resi === k, '"><span class="ic" aria-hidden="true">').concat(ic, "</span><b>").concat(tl).concat(t.resi === k ? " \u2713" : "", '</b><span class="small muted">').concat(d, "</span></button>")).join(""), '</div>\n      </section>\n      <section class="panel">\n        <button class="btn pri big" data-a="go" data-v="kasir">Pesanan berikutnya (').concat(nomorBerikut(), ') \u2192</button>\n        <p class="small muted">').concat(esc(t.nomor), " \xB7 ").concat(jamMenit(t.waktu), " \xB7 ").concat(t.metode === "tunai" ? "Tunai, kembali " + rp(t.kembalian) : metodeLabel(t.metode), '. Sudah tercatat di\n          <button class="btn ghost sm" style="min-height:32px;padding:0 4px" data-a="lihatRiwayat" data-v="').concat(t.id, '">Riwayat</button>,\n          <button class="btn ghost sm" style="min-height:32px;padding:0 4px" data-a="go" data-v="hari">Hari Ini</button>, dan\n          <button class="btn ghost sm" style="min-height:32px;padding:0 4px" data-a="go" data-v="laris">Menu Laris</button>.</p>\n      </section>\n    </div></div></div>');
 }
 function vHari() {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i;
+  var _a, _b, _c;
   const t = hariIni(), rs = ringkasHari(S.tx, t), lalu = ringkasHari(S.tx, addDays(t, -7)), delta = lalu.total ? Math.round((rs.total - lalu.total) / lalu.total * 100) : null, perJam = [];
   for (let h = S.set.jamBuka; h < S.set.jamTutup; h++) perJam.push({ h, v: rs.tx.filter((x) => jamDari(x.waktu) === h).reduce((s, x) => s + x.total, 0), ramai: isRamai(h, S.set.ramai) });
-  const max = Math.max(1, ...perJam.map((p) => p.v)), ramaiPct = pct(perJam.filter((p) => p.ramai).reduce((s, p) => s + p.v, 0), rs.total), nowH = jkt().jam, modal = (_b = (_a = S.aktif) == null ? void 0 : _a.modalAwal) != null ? _b : S.set.modalAwal, kLaci = keluarLaci(S.keluar, t), seharusnya = modal + rs.tunai - kLaci, rec = S.hari.find((h) => h.tanggal === t), hitung = (_c = S.hitungLaci) != null ? _c : (rec == null ? void 0 : rec.hasilHitung) != null ? String(rec.hasilHitung) : "", hasil = hitung === "" ? null : parseInt(hitung, 10) || 0, sel = hasil == null ? null : hasil - seharusnya, qrisN = rs.tx.filter((x) => x.metode === "qris").length, lalus = [...S.hari].filter((h) => h.tanggal < t).sort((a, b) => b.tanggal.localeCompare(a.tanggal)).slice(0, 3), pT = pct(rs.tunai, rs.total);
-  return '<div class="page" data-keep="page-hari">\n    <div class="ph"><h1>'.concat(esc(hariPanjang(t)), '</h1><span class="chip ').concat(((_d = S.aktif) == null ? void 0 : _d.status) === "tutup" ? "mute" : "ok", '">').concat(((_e = S.aktif) == null ? void 0 : _e.status) === "tutup" ? "\u25A0 Toko tutup" : "\u25CF Buka sejak " + ((_f = S.aktif) != null && _f.dibuka ? jamMenit(S.aktif.dibuka) : "-"), '</span></div>\n    <div class="kpis">\n      <div class="kpi main"><span class="label">Uang masuk</span><span class="v">').concat(rp(rs.total), '</span><span class="small">').concat(delta == null ? "Belum ada pembanding" : "".concat(delta >= 0 ? "\u25B2 naik" : "\u25BC turun", " ").concat(Math.abs(delta), "% dari ").concat(hariPendek(addDays(t, -7))), '</span></div>\n      <div class="kpi"><span class="label">Transaksi</span><span class="v">').concat(rs.jumlah, '</span><span class="small muted">rata-rata ').concat(rp(rs.rata), '</span></div>\n      <div class="kpi"><span class="label">Porsi terjual</span><span class="v">').concat(rs.porsi, '</span><span class="small muted">semua item</span></div>\n      <div class="kpi"><span class="label">Tunai di laci (seharusnya)</span><span class="v">').concat(rp(seharusnya), '</span><span class="small muted">modal ').concat(rps(modal), kLaci ? " + tunai \u2212 belanja" : " + tunai", '</span></div>\n    </div>\n    <div class="cols">\n      <section class="panel">\n        <div class="ph"><h2>Penjualan per jam</h2><div class="legend"><span><i style="background:var(--pink)"></i>Jam ramai</span><span><i style="background:var(--peach)"></i>Jam biasa</span></div></div>\n        <div class="chart"><div class="bars" role="img" aria-label="Penjualan per jam hari ini dalam ribu rupiah">').concat(perJam.map((p) => '<div class="b"><span>'.concat(p.v ? Math.round(p.v / 1e3) : "", '</span><i style="height:').concat(Math.round(p.v / max * 86), "%;").concat(p.ramai ? "background:var(--pink);" : "").concat(p.h === nowH ? "outline:2px solid var(--ink);outline-offset:1px" : "", '"></i></div>')).join(""), '</div>\n        <div class="axis">').concat(perJam.map((p) => '<span style="'.concat(p.h === nowH ? "color:var(--ink);font-weight:700" : "", '">').concat(p.h).concat(p.h === nowH ? "\u2022" : "", "</span>")).join(""), '</div></div>\n        <p class="note">').concat(rs.total ? "Angka di atas batang dalam ribu rupiah. Jam ramai (".concat(S.set.ramai.map(([a, b]) => "".concat(a, "\u2013").concat(b)).join(" & "), ") menyumbang ").concat(ramaiPct, "% penjualan hari ini. Jam sekarang ditandai \u2022.") : "Belum ada penjualan hari ini. Grafik terisi otomatis setiap transaksi selesai.", '</p>\n      </section>\n      <div class="stack">\n        <section class="panel">\n          <div class="ph"><h2>Tutup hari</h2><span class="small muted">Hitung uang di laci</span></div>').concat(pendingList().length ? '<p class="note warn" style="margin:0">' + pendingList().length + " pesanan belum dibayar (" + rp(pendingList().reduce((s, x) => s + x.total, 0)) + "). Belum masuk hitungan laci.</p>" : "", '\n          <div class="kv"><span>Modal awal laci</span><span>').concat(rp(modal), '</span></div>\n          <div class="kv"><span>+ Penjualan tunai</span><span>').concat(rp(rs.tunai), '</span></div>').concat(kLaci ? '<div class="kv"><span>\u2212 Belanja dari laci</span><span>' + rp(kLaci) + '</span></div>' : '', '\n          <div class="kv" style="font-weight:700;border-top:1px solid var(--line);padding-top:var(--s2)"><span>Seharusnya di laci</span><span>').concat(rp(seharusnya), '</span></div>\n          <div class="formgrid">\n            <label class="field">Hasil hitung uang laci<input id="laci" inputmode="numeric" data-i="laci" value="').concat(esc(hitung), '" placeholder="cth: ').concat(seharusnya, '"></label>\n            <label class="field">Sisa ayam (potong)<input id="sisaAyam" inputmode="numeric" data-i="sisaAyam" value="').concat(esc((_h = (_g = S.sisaAyam) != null ? _g : rec == null ? void 0 : rec.sisaAyam) != null ? _h : ""), '" placeholder="0"></label>\n          </div>\n          <p class="note ').concat(sel != null && sel !== 0 ? "warn" : "", '" role="status">').concat(sel == null ? "Isi hasil hitung laci untuk melihat selisih." : sel === 0 ? "\u2713 Selisih Rp0 \xB7 kas cocok" : "! Selisih ".concat(sel > 0 ? "lebih" : "kurang", " ").concat(rp(Math.abs(sel)), ". Cek ulang kembalian & QRIS."), "</p>\n          ").concat(((_i = S.aktif) == null ? void 0 : _i.status) === "tutup" ? '<button class="btn" data-a="bukaLagi">Buka lagi hari ini</button>' : '<button class="btn pri" data-a="tutupHari" '.concat(hasil == null ? "disabled" : "", ">Tutup hari & simpan</button>"), '\n        </section>\n        <section class="panel">\n          <div class="ph"><h2>Tunai vs QRIS</h2><span class="small muted">').concat(qrisN, ' transaksi QRIS</span></div>\n          <div class="split" role="img" aria-label="Tunai ').concat(pT, " persen, QRIS ").concat(rs.total ? 100 - pT : 0, ' persen"><i style="width:').concat(pT, '%;background:var(--ink)"></i><i style="width:').concat(rs.total ? 100 - pT : 0, '%;background:var(--coral)"></i></div>\n          <div class="kv small"><span><b>Tunai ').concat(pT, "%</b> \xB7 ").concat(rp(rs.tunai), "</span><span><b>QRIS ").concat(rs.total ? 100 - pT : 0, "%</b> \xB7 ").concat(rp(rs.qris), '</span></div>\n          <h3 style="margin-top:var(--s2)">Hari sebelumnya</h3>\n          ').concat(lalus.length ? lalus.map((h) => {
-    const ok = h.status === "tutup" ? h.selisih === 0 : h.hasilHitung != null;
-    return '<button class="row small" style="border:0;background:var(--bg);border-radius:var(--r-sm);padding:var(--s2) var(--s3);min-height:44px;text-align:left" data-a="bukaTgl" data-v="'.concat(h.tanggal, '"><span style="flex:1">').concat(esc(hariPendek(h.tanggal)), '</span><span class="num">').concat(rp(h.total), '</span><span class="chip ').concat(h.status === "tutup" ? h.selisih === 0 ? "ok" : "warn" : ok ? "ok" : "mute", '">').concat(h.status === "tutup" ? h.selisih === 0 ? "\u2713 cocok" : "! selisih " + rps(h.selisih) : ok ? "\u2713 cocok" : "otomatis", "</span></button>");
-  }).join("") : '<p class="small muted">Belum ada hari yang ditutup.</p>', "\n        </section>\n      </div>\n    </div></div>");
+  const max = Math.max(1, ...perJam.map((p) => p.v)), ramaiPct = pct(perJam.filter((p) => p.ramai).reduce((s, p) => s + p.v, 0), rs.total), nowH = jkt().jam,
+    nT = rs.tx.filter((x) => tunaiTx(x) > 0).length, nQ = rs.tx.filter((x) => x.total - tunaiTx(x) > 0).length, nPat = rs.tx.filter((x) => x.metode === "patungan").length,
+    pT = pct(rs.tunai, rs.total), pQ = rs.total ? 100 - pT : 0, pd = pendingList(), pdTot = pd.reduce((s, x) => s + x.total, 0), kLaci = keluarLaci(S.keluar, t),
+    akhir = [...rs.tx].sort((a, b) => b.waktu.localeCompare(a.waktu)).slice(0, 6),
+    laris = Object.values(rs.tx.reduce((m, x) => (x.items.forEach((i) => { const k = i.nama; m[k] = m[k] || { nama: k, q: 0, v: 0 }; m[k].q += i.qty, m[k].v += i.qty * i.harga; }), m), {})).sort((a, b) => b.q - a.q).slice(0, 5), mxL = Math.max(1, ...laris.map((x) => x.q)),
+    lalus = [...S.hari].filter((h) => h.tanggal < t).sort((a, b) => b.tanggal.localeCompare(a.tanggal)).slice(0, 5),
+    metChip = (x) => x.metode === "patungan" ? '<span class="chip info">Patungan</span>' : x.metode === "qris" ? '<span class="chip info">QRIS</span>' : '<span class="chip ok">Tunai</span>',
+    buka = ((_a = S.aktif) == null ? void 0 : _a.status) !== "tutup";
+  return '<div class="page" data-keep="page-hari">\n    <div class="ph"><h1>'.concat(esc(hariPanjang(t)), '</h1><span class="chip ').concat(buka ? "ok" : "mute", '">').concat(buka ? "● Buka sejak " + ((_b = S.aktif) != null && _b.dibuka ? jamMenit(S.aktif.dibuka) : "-") : "■ Toko tutup", '</span></div>\n    <div class="kpis">\n      <div class="kpi main"><span class="label">Pendapatan hari ini</span><span class="v">').concat(rp(rs.total), '</span><span class="small">').concat(delta == null ? "Belum ada pembanding" : "".concat(delta >= 0 ? "▲ naik" : "▼ turun", " ").concat(Math.abs(delta), "% dari ").concat(hariPendek(addDays(t, -7))), '</span></div>\n      <div class="kpi"><span class="label">Tunai</span><span class="v">').concat(rp(rs.tunai), '</span><span class="small muted">').concat(nT, " transaksi \xB7 ").concat(pT, '%</span></div>\n      <div class="kpi"><span class="label">QRIS</span><span class="v">').concat(rp(rs.qris), '</span><span class="small muted">').concat(nQ, " transaksi \xB7 ").concat(pQ, '%</span></div>\n      <div class="kpi"><span class="label">Transaksi</span><span class="v">').concat(rs.jumlah, '</span><span class="small muted">').concat(rs.porsi, " porsi \xB7 rata-rata ").concat(rps(rs.rata), '</span></div>\n    </div>\n    <div class="cols">\n      <div class="stack">\n      <section class="panel">\n        <div class="ph"><h2>Penjualan per jam</h2><div class="legend"><span><i style="background:var(--pink)"></i>Jam ramai</span><span><i style="background:var(--peach)"></i>Jam biasa</span></div></div>\n        <div class="chart"><div class="bars" role="img" aria-label="Penjualan per jam hari ini dalam ribu rupiah">').concat(perJam.map((p) => '<div class="b"><span>'.concat(p.v ? Math.round(p.v / 1e3) : "", '</span><i style="height:').concat(Math.round(p.v / max * 86), "%;").concat(p.ramai ? "background:var(--pink);" : "").concat(p.h === nowH ? "outline:2px solid var(--ink);outline-offset:1px" : "", '"></i></div>')).join(""), '</div>\n        <div class="axis">').concat(perJam.map((p) => '<span style="'.concat(p.h === nowH ? "color:var(--ink);font-weight:700" : "", '">').concat(p.h).concat(p.h === nowH ? "•" : "", "</span>")).join(""), '</div></div>\n        <p class="note">').concat(rs.total ? "Angka di atas batang dalam ribu rupiah. Jam ramai (".concat(S.set.ramai.map(([a, b]) => "".concat(a, "–").concat(b)).join(" & "), ") menyumbang ").concat(ramaiPct, "% penjualan hari ini.") : "Belum ada penjualan hari ini. Grafik terisi otomatis setiap transaksi selesai.", '</p>\n      </section>\n      <div class="cols2">\n      <section class="panel">\n        <div class="ph"><h2>Transaksi terakhir</h2><button class="btn sm" data-a="go" data-v="riwayat">Semua</button></div>\n        ').concat(akhir.length ? '<div style="display:flex;flex-direction:column">' + akhir.map((x) => '<button class="row small" style="border:0;border-top:1px solid var(--line);background:none;padding:var(--s2) 0;min-height:44px;text-align:left;gap:var(--s2)" data-a="bukaTgl" data-v="' + x.tanggal + '"><b style="width:52px">' + esc(x.nomor) + '</b><span class="muted" style="width:42px">' + jamMenit(x.waktu) + '</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(ringkasIsi(x)) + "</span>" + metChip(x) + '<b class="num" style="min-width:72px;text-align:right">' + rp(x.total) + "</b></button>").join("") + "</div>" : '<p class="small muted">Belum ada transaksi lunas hari ini.</p>', '\n      </section>\n      <section class="panel">\n        <div class="ph"><h2>Terlaris hari ini</h2><span class="small muted">porsi</span></div>\n        ').concat(laris.length ? '<div style="display:flex;flex-direction:column;gap:var(--s2)">' + laris.map((x, i) => '<div style="display:flex;flex-direction:column;gap:4px"><div class="row small" style="justify-content:space-between"><span><b>' + (i + 1) + ".</b> " + esc(x.nama) + '</span><b class="num">' + x.q + '</b></div><div style="height:6px;border-radius:3px;background:var(--purple-t);overflow:hidden"><div style="height:6px;width:' + Math.round(x.q / mxL * 100) + '%;background:var(--purple)"></div></div></div>').join("") + "</div>" : '<p class="small muted">Menu terlaris muncul setelah ada penjualan.</p>', '\n      </section>\n      </div>\n      </div>\n      <div class="stack">\n        <section class="panel">\n          <div class="ph"><h2>Tunai vs QRIS</h2><span class="small muted">').concat(nPat ? nPat + " patungan dipecah per orang" : "uang masuk hari ini", '</span></div>\n          <div style="display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line)" role="img" aria-label="Tunai ').concat(pT, "%, QRIS ").concat(pQ, '%"><i style="width:').concat(pT, '%;background:var(--purple)"></i><i style="width:').concat(pQ, '%;background:var(--peach)"></i></div>\n          <div class="kv"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--purple);margin-right:6px"></i>Tunai</span><span class="num">').concat(rp(rs.tunai), '</span></div>\n          <div class="kv"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--peach);margin-right:6px"></i>QRIS</span><span class="num">').concat(rp(rs.qris), '</span></div>\n          <div class="kv" style="font-weight:700;border-top:1px solid var(--line);padding-top:var(--s2)"><span>Total pendapatan</span><span class="num">').concat(rp(rs.total), "</span></div>").concat(kLaci ? '<div class="kv small muted"><span>Belanja diambil dari laci</span><span class="num">−' + rp(kLaci) + "</span></div>" : "").concat(pd.length ? '<p class="note warn" style="margin:0">' + pd.length + " pesanan belum dibayar (" + rp(pdTot) + "), belum masuk pendapatan.</p>" : "", '\n        </section>\n        <section class="panel">\n          <div class="ph"><h2>Hari sebelumnya</h2><button class="btn sm" data-a="go" data-v="riwayat">Riwayat</button></div>\n          ').concat(lalus.length ? lalus.map((h) => '<button class="row small" style="border:0;background:var(--bg);border-radius:var(--r-sm);padding:var(--s2) var(--s3);min-height:44px;text-align:left;gap:var(--s2)" data-a="previewHari" data-v="'.concat(h.tanggal, '"><span style="flex:1;display:flex;flex-direction:column"><b>').concat(esc(hariPendek(h.tanggal)), '</b><span class="muted">Tunai ').concat(rps(h.tunai || 0), " \xB7 QRIS ").concat(rps(h.qris || 0), '</span></span><b class="num">').concat(rp(h.total), "</b></button>")).join("") : '<p class="small muted">Rekap hari sebelumnya muncul setelah hari berganti.</p>', "\n        </section>\n      </div>\n    </div></div>");
 }
 const KUADRAN = { bintang: ["\u2605 Bintang", "ok"], penarik: ["Penarik", "mute"], teka: ["? Teka-teki", "info"], evaluasi: ["! Evaluasi", "warn"] };
 function vLaris() {
@@ -1136,18 +1345,29 @@ function vLaris() {
   return '<div class="page" data-keep="page-laris">\n    <div class="ph"><div><h1>Menu Laris</h1><p class="small muted">Periode: '.concat(esc(periode), '</p></div>\n      <div class="seg" role="group" aria-label="Periode" style="min-width:280px">').concat([[1, "Hari ini"], [7, "7 hari"], [30, "30 hari"]].map(([v, l]) => '<button class="'.concat(S.laris === v ? "on" : "", '" data-a="laris" data-v="').concat(v, '" aria-pressed="').concat(S.laris === v, '">').concat(l, "</button>")).join(""), '</div></div>\n    <div class="cols">\n      <section class="panel">\n        <div class="ph"><h2>Peringkat menu</h2><span class="small muted">').concat(rank.length, " menu terjual</span></div>\n        ").concat(rank.length ? '<table class="data rank"><thead><tr><th scope="col">#</th><th scope="col">Menu</th><th scope="col">Porsi</th><th scope="col" class="r">Untung kotor/porsi</th><th scope="col" class="r">Total untung kotor</th><th scope="col" class="r">Kelompok</th></tr></thead><tbody>\n          '.concat(shown.map((r, i) => '<tr><td class="rk-no">'.concat(i + 1, '</td><td class="rk-nm"><span class="clamp2" title="').concat(esc(r.nama), '">').concat(esc(r.nama), '</span></td>\n            <td class="rk-p"><span class="rk-bar"><i style="width:').concat(Math.max(2, Math.round(r.porsi / max * 100)), 'px"></i><b>').concat(r.porsi, '</b></span></td>\n            <td class="rk-u r num">').concat(rp(r.upp), '</td><td class="rk-t r num">').concat(rp(r.untung), '</td><td class="rk-q r"><span class="chip ').concat(KUADRAN[kq[r.menuId]][1], '">').concat(KUADRAN[kq[r.menuId]][0], "</span></td></tr>")).join(""), "\n        </tbody></table>\n        ").concat(rank.length > 10 ? '<button class="btn sm" data-a="larisAll">'.concat(S.larisAll ? "Tampilkan 10 teratas" : "Lihat semua ".concat(rank.length, " menu"), "</button>") : "", '\n        <p class="note">Panjang batang = porsi terjual, dibandingkan dengan menu terlaris di periode ini. Untung kotor = harga jual \u2212 modal bahan per porsi, belum dikurangi gaji, gas, dan biaya lain (lihat Untung).</p>') : '<div class="empty"><b>Belum ada penjualan di periode ini.</b><span>Peringkat terisi otomatis dari transaksi.</span></div>', '\n      </section>\n      <div class="stack">\n        <section class="panel">\n          <div class="ph"><h2>Peta menu</h2><span class="small muted">laku \xD7 untung per porsi</span></div>\n          ').concat(peta.length ? '<div class="quad">\n            '.concat(box("bintang", "\u2605 Bintang", "Laku & untung tinggi", "var(--pink-t)"), "\n            ").concat(box("teka", "? Teka-teki", "Untung tinggi, jarang dibeli", "var(--purple-t)"), "\n            ").concat(box("penarik", "Penarik", "Laku, untung tipis", "var(--bg)"), "\n            ").concat(box("evaluasi", "! Evaluasi", "Jarang dibeli, untung tipis", "var(--coral-t)"), '\n          </div><p class="small muted">Laku = porsi \u2265 70% rata-rata menu. Untung tinggi = untung kotor/porsi \u2265 rata-rata. Dihitung ulang otomatis dari transaksi periode ini.</p>') : '<p class="small muted">Peta muncul setelah ada penjualan.</p>', '\n        </section>\n        <section class="panel">\n          <div class="ph"><h2>Saran periode ini</h2><span class="small muted">').concat(saran.length, " saran</span></div>\n          ").concat(saran.length ? saran.map(([ic, c, , n, tx]) => '<div class="msg"><span class="ic" aria-hidden="true" style="background:'.concat(c, ";color:").concat(c === "var(--coral)" ? "var(--ink)" : "#fff", '">').concat(ic, "</span><span><b>").concat(esc(n), "</b> ").concat(esc(tx), "</span></div>")).join("") : '<p class="small muted">Saran muncul setelah ada penjualan.</p>', "\n        </section>\n      </div>\n    </div></div>");
 }
 function vKeluar() {
-  const bulan = S.bulanK || hariIni().slice(0, 7), today = hariIni(), semua = S.keluar.filter((k) => k.tanggal.startsWith(bulan)).sort((a, b) => (b.waktu || b.tanggal).localeCompare(a.waktu || a.tanggal)), uang = semua.filter((k) => k.nominal > 0), totB = uang.reduce((s, k) => s + k.nominal, 0), totH = S.keluar.filter((k) => k.tanggal === today && k.nominal > 0).reduce((s, k) => s + k.nominal, 0), laci = keluarLaci(S.keluar, today), ST = hitungStok(S.bahan, S.keluar, S.tx, today), lbl = (k) => k.kategori === "opname" ? "Penyesuaian stok" : (KAT_KELUAR[k.kategori] || ["Lain-lain"])[0];
-  return '<div class="page" data-keep="page-keluar">\n    <div class="ph"><h1>Pengeluaran '.concat(esc(namaBulan(bulan)), '</h1>\n      <div class="row" style="gap:var(--s2)"><button class="btn sm" data-a="bulanK" data-v="-1" aria-label="Bulan sebelumnya">‹ Sebelumnya</button><button class="btn sm" data-a="bulanK" data-v="1" ').concat(bulan >= today.slice(0, 7) ? "disabled" : "", ' aria-label="Bulan berikutnya">Berikutnya ›</button><button class="btn pri sm" data-a="formKeluar">+ Catat pengeluaran</button></div></div>\n    <div class="kpis k3">\n      <div class="kpi"><span class="label">Hari ini</span><span class="v">').concat(rps(totH), '</span><span class="small muted">').concat(laci ? rps(laci) + " diambil dari laci" : "tidak ada yang dari laci", '</span></div>\n      <div class="kpi"><span class="label">Bulan ini</span><span class="v">').concat(rps(totB), '</span><span class="small muted">').concat(uang.length, ' catatan</span></div>\n      <div class="kpi dark"><span class="label">Bahan hampir habis</span><span class="v">').concat(S.bahan.filter((b) => ST[b.id].mulai && ST[b.id].sisa <= 0).length, '</span><span class="small muted">stok 0 atau minus</span></div>\n    </div>\n    <div class="cols">\n      <section class="panel">\n        <div class="ph"><h2>Daftar pengeluaran</h2></div>\n        ').concat(semua.length ? '<table class="data"><tbody>'.concat(semua.map((k) => {
+  const today = hariIni(), ST = hitungStok(S.bahan, S.keluar, S.tx, today), kat = S.katStok || "daging", list = S.bahan.filter((b) => katBahan(b) === kat),
+    info = (b) => {
+      const x = ST[b.id], base = Math.max(x.sisa, x.akhir || 0, 1), low = !!x.mulai && (x.sisa <= 0 || x.sisa <= base * 0.2);
+      return { x, low, pct: x.mulai ? Math.max(0, Math.min(100, Math.round(x.sisa / base * 100))) : 0 };
+    },
+    nLow = (k) => S.bahan.filter((b) => katBahan(b) === k && info(b).low).length,
+    bel = S.belanja || (S.belanja = PJ(lsGet("pg-belanja")) || []), totB = bel.reduce((s, r) => s + r.total, 0), lac = bel.filter((r) => r.dariLaci).reduce((s, r) => s + r.total, 0),
+    bulan = S.bulanK || today.slice(0, 7), semua = S.keluar.filter((k) => k.tanggal.startsWith(bulan)).sort((a, b) => (b.waktu || b.tanggal).localeCompare(a.waktu || a.tanggal)), totBulan = semua.filter((k) => k.nominal > 0).reduce((s, k) => s + k.nominal, 0),
+    lbl = (k) => k.kategori === "opname" ? "Koreksi stok" : (KAT_KELUAR[k.kategori] || ["Lain-lain"])[0],
+    satBeli = (b, n) => b.isi > 1 && n > 0 ? "≈ " + (Math.round(n / b.isi * 10) / 10).toString().replace(".", ",") + " " + b.satuan : "";
+  const kartu = list.map((b) => {
+    const { x, low, pct: p } = info(b);
+    return '<div class="scard'.concat(low ? " low" : "", '"><div class="nm"><span>').concat(esc(b.nama), "</span>").concat(low ? '<i class="dot" aria-label="hampir habis"></i>' : "", '</div><div class="sisa"><b>').concat(x.mulai ? x.sisa : "—", '</b><span class="small muted">').concat(esc(b.unit), '</span></div><span class="ket">').concat(x.mulai ? [satBeli(b, x.sisa), x.pakaiHari ? "terpakai " + x.pakaiHari + " hari ini" : ""].filter(Boolean).join(" \xB7 ") || "&nbsp;" : "belum ada catatan", '</span><div class="bar"><i style="width:').concat(p, '%"></i></div><span class="ket">').concat(b.harga ? rp(b.harga) + " / " + esc(b.satuan) : "harga biasa belum ada", '</span><div class="pm"><button class="pmin" data-a="formKurang" data-v="').concat(esc(b.id), '" aria-label="Kurangi stok ').concat(esc(b.nama), '">−</button><button class="pplus" data-a="formBeli" data-v="').concat(esc(b.id), '" aria-label="Beli ').concat(esc(b.nama), '">+</button></div></div>');
+  }).join("");
+  const keranjang = '<section class="panel" id="keranjang"><div class="ph"><h2>Keranjang belanja</h2><button class="btn sm" data-a="formBelanjaLain">+ Belanja lain</button></div>'.concat(bel.length ? bel.map((r, i) => '<div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:var(--s2)"><div class="row" style="justify-content:space-between;gap:var(--s2)"><b>'.concat(esc(r.nama), '</b><span class="row" style="gap:var(--s2)"><b class="num">').concat(rp(r.total), '</b><button class="linkbtn" data-a="hapusBelanja" data-v="').concat(i, '" aria-label="Hapus dari keranjang">hapus</button></span></div><span class="small muted">').concat(esc(r.ket), r.dariLaci ? " \xB7 dari laci" : " \xB7 uang pemilik", "</span>").concat(r.naik ? '<span class="small" style="color:var(--pink-x);font-weight:600">' + esc(r.naik) + "</span>" : "", "</div>")).join("") + '<div class="kv small" style="border-top:1px solid var(--line);padding-top:var(--s2)"><span>Dari uang pemilik</span><span class="num">' + rp(totB - lac) + '</span></div><div class="kv small"><span>Dari uang laci</span><span class="num">' + rp(lac) + '</span></div><div class="kv" style="font-weight:700"><span>Total belanja</span><span class="num">' + rp(totB) + '</span></div><button class="btn pri" style="width:100%;min-height:52px" data-a="simpanBelanja">Simpan belanja &amp; tambah stok</button>' : '<p class="small muted">Tekan <b>+</b> pada bahan untuk mencatat belanja. Belanja tanpa stok (es batu, plastik, gaji) lewat “+ Belanja lain”.</p>', "</section>");
+  return '<div class="page" data-keep="page-keluar">\n    <div class="ph"><div><h1>Stok &amp; Belanja</h1><p class="small muted">'.concat(esc(hariPanjang(today)), '</p></div><button class="btn sm" data-a="formBahanBaru">+ Bahan baru</button></div>\n    <div class="cols">\n      <div class="stack">\n        <section class="panel">\n          <div class="chips" role="tablist" aria-label="Kategori stok">').concat(KATB.filter(([k]) => k !== "lain" || S.bahan.some((b) => katBahan(b) === "lain")).map(([k, l]) => '<button role="tab" class="'.concat(kat === k ? "on" : "", '" aria-selected="').concat(kat === k, '" data-a="katStok" data-v="').concat(k, '">').concat(l).concat(nLow(k) ? " \xB7 " + nLow(k) : "", "</button>")).join(""), '</div>\n          <div class="sgrid">').concat(kartu || '<p class="small muted">Belum ada bahan di kategori ini.</p>', '</div>\n          <p class="note">Stok bertambah saat belanja disimpan, berkurang otomatis setiap porsi terjual. Tombol − untuk stok basi, rusak, dimakan sendiri, atau salah hitung.</p>\n        </section>\n        ').concat(bel.length ? '<button class="kbar" data-a="keKeranjang"><span style="flex:1;display:flex;flex-direction:column"><span class="small" style="opacity:.8">Keranjang belanja</span><b>' + bel.length + " barang \xB7 " + rp(totB) + '</b></span><span class="l">Lihat</span></button>' : "", '\n      </div>\n      <div class="stack">\n        ').concat(keranjang, '\n        <section class="panel">\n          <div class="ph"><h2>Pengeluaran ').concat(esc(namaBulan(bulan)), '</h2><div class="row" style="gap:var(--s2)"><button class="btn sm" data-a="bulanK" data-v="-1" aria-label="Bulan sebelumnya">‹</button><button class="btn sm" data-a="bulanK" data-v="1" ').concat(bulan >= today.slice(0, 7) ? "disabled" : "", ' aria-label="Bulan berikutnya">›</button></div></div>\n          <div class="kv"><span>Total bulan ini</span><b class="num">').concat(rp(totBulan), "</b></div>\n          ").concat(semua.length ? semua.slice(0, 40).map((k) => {
     const b = k.bahanId && bahanById(k.bahanId);
-    return '<tr><td><b>'.concat(esc(hariPendek(k.tanggal)), '</b><br><span class="small muted">').concat(esc(lbl(k))).concat(k.dariLaci ? " \xB7 dari laci" : "", "</span>").concat(k.catatan ? '<br><span class="small">' + esc(k.catatan) + "</span>" : "").concat(b ? '<br><span class="small muted">Stok ' + esc(b.nama) + " " + (k.jumlah > 0 ? "+" : "") + k.jumlah + " " + esc(b.unit) + "</span>" : "", '</td><td class="r"><b>').concat(k.nominal ? rp(k.nominal) : "—", '</b><br><button class="btn sm" data-a="formHapusKeluar" data-v="').concat(esc(k.id), '" aria-label="Hapus">Hapus</button></td></tr>');
-  }).join(""), "</tbody></table>") : '<div class="empty"><b>Belum ada pengeluaran bulan ini.</b><span>Catat belanja pasar, gas, dan gaji dengan tombol “+ Catat pengeluaran”.</span></div>', '\n      </section>\n      <section class="panel">\n        <div class="ph"><h2>Stok bahan</h2></div>\n        <p class="small muted" style="margin:0">Bertambah saat belanja dicatat dengan bahan, berkurang otomatis setiap porsi terjual (sesuai resep di Profil → Menu &amp; harga).</p>\n        <table class="data"><tbody>').concat(S.bahan.map((b) => {
-    const x = ST[b.id];
-    return '<tr><td><b>'.concat(esc(b.nama), '</b><br><span class="small muted">').concat(x.mulai ? "Terpakai hari ini " + x.pakaiHari + " " + esc(b.unit) : "Belum ada catatan stok", '</span></td><td class="r"><b class="num" style="').concat(x.mulai && x.sisa <= 0 ? "color:var(--coral)" : "", '">').concat(x.mulai ? x.sisa + " " + esc(b.unit) : "\u2014", '</b><br><button class="btn sm" data-a="formOpname" data-v="').concat(esc(b.id), '">Sesuaikan</button></td></tr>');
-  }).join(""), "</tbody></table>\n      </section>\n    </div></div>");
+    return '<div class="row small" style="border-top:1px solid var(--line);padding-top:var(--s2);gap:var(--s2);align-items:flex-start"><span style="flex:1;min-width:0;display:flex;flex-direction:column"><b>'.concat(esc(hariPendek(k.tanggal)), " \xB7 ").concat(esc(lbl(k)), '</b><span class="muted">').concat(esc(k.catatan || "")).concat(b ? " \xB7 stok " + esc(b.nama) + " " + (k.jumlah > 0 ? "+" : "") + k.jumlah + " " + esc(b.unit) : "").concat(k.dariLaci ? " \xB7 dari laci" : "", '</span></span><span style="display:flex;flex-direction:column;align-items:flex-end"><b class="num">').concat(k.nominal ? rp(k.nominal) : "—", '</b><button class="linkbtn" data-a="formHapusKeluar" data-v="').concat(esc(k.id), '">hapus</button></span></div>');
+  }).join("") : '<p class="small muted">Belum ada pengeluaran bulan ini.</p>', "\n        </section>\n      </div>\n    </div></div>");
 }
 function vUntung() {
   const bulan = S.bulan || hariIni().slice(0, 7), L = labaBulan(S.tx, S.keluar, bulan), max = Math.max(1, ...L.perHari.map((h) => h.untung)), AY = satuanAyam(), terbaru = AY.harga, H = cekHargaAyam(S.set.ayamPatokan, terbaru, AY.isi, S.set.ambang), avgPos = Math.max(0, Math.min(100, L.rata / max * 92)), today = hariIni();
-  return '<div class="page" data-keep="page-untung">\n    <div class="ph"><h1>Untung '.concat(esc(namaBulan(bulan)), '</h1>\n      <div class="row" style="gap:var(--s2)"><button class="btn sm" data-a="bulan" data-v="-1" aria-label="Bulan sebelumnya">\u2039 Sebelumnya</button><button class="btn sm" data-a="bulan" data-v="1" ').concat(bulan >= today.slice(0, 7) ? "disabled" : "", ' aria-label="Bulan berikutnya">Berikutnya \u203A</button></div></div>\n    <div class="kpis k3">\n      <div class="kpi"><span class="label">Uang masuk</span><span class="v">').concat(rps(L.masuk), '</span><span class="small muted">dari ').concat(L.jumlah, ' transaksi</span></div>\n      <div class="kpi"><span class="label">Uang keluar</span><span class="v">').concat(rps(L.kel), '</span><span class="small muted">').concat(L.keluarList.length, ' catatan belanja</span></div>\n      <div class="kpi dark"><span class="label">Untung bersih (masuk \u2212 keluar)</span><span class="v">').concat(rps(L.untung), '</span><span class="small muted">margin ').concat(L.margin, "% \xB7 rata-rata ").concat(rps(L.rata), ' per hari buka</span></div>\n    </div>\n    <div class="cols">\n      <section class="panel">\n        <div class="ph"><h2>Untung per hari</h2><div class="legend"><span><i style="background:var(--peach)"></i>Hari biasa</span><span><i style="background:var(--purple)"></i>Hari ini</span><span><i style="background:transparent;border-top:2px dashed var(--muted);border-radius:0;height:0"></i>Rata-rata</span></div></div>\n        <div class="chart"><div class="bars dense" role="img" aria-label="Untung bersih per hari bulan ').concat(esc(namaBulan(bulan)), '">').concat(L.rata > 0 ? '<div class="avg" style="bottom:'.concat(avgPos, '%"><span>').concat(rps(L.rata), "</span></div>") : "").concat(L.perHari.map((h) => '<div class="b" title="'.concat(h.d, ": ").concat(rp(h.untung), '"><i style="height:').concat(h.untung > 0 ? Math.round(h.untung / max * 92) : 0, "%;").concat(h.d === today ? "background:var(--purple)" : "", '"></i></div>')).join(""), '</div>\n        <div class="axis"><span style="text-align:left">1</span><span>8</span><span>15</span><span>22</span><span style="text-align:right">').concat(L.perHari.length, '</span></div></div>\n        <p class="note">Hari dengan belanja besar (beras, gas, gaji mingguan) bisa terlihat rendah atau kosong. Itu wajar karena untung dihitung per hari dari uang masuk dikurangi uang keluar hari itu.</p>\n      </section>\n      <div class="stack">\n        <section class="panel">\n          <div class="ph"><h2>Uang keluar ke mana?</h2><button class="btn sm" data-a="go" data-v="keluar">Lihat rincian</button></div>\n          ').concat(L.kel ? '<div class="split" role="img" aria-label="Komposisi uang keluar">'.concat(L.perKat.map((k) => '<i style="width:'.concat(pct(k.n, L.kel), "%;background:").concat(KAT_KELUAR[k.c][1], '"></i>')).join(""), '</div>\n          <table class="data"><tbody>').concat(L.perKat.map((k) => '<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;background:'.concat(KAT_KELUAR[k.c][1], '"></i>').concat(KAT_KELUAR[k.c][0], '</td><td class="r muted">').concat(pct(k.n, L.kel), '%</td><td class="r"><b>').concat(rp(k.n), "</b></td></tr>")).join(""), "</tbody></table>") : '<div class="empty"><b>Belum ada uang keluar bulan ini.</b><span>Catat belanja pasar, gas, dan gaji di tab Pengeluaran.</span></div>', '\n        </section>\n        <section class="panel" ').concat(H.tinjau ? 'style="box-shadow:inset 0 0 0 2px var(--coral)"' : "", '>\n          <div class="ph"><h2>Harga ayam</h2><button class="btn sm" data-a="formAyam">Perbarui harga</button></div>\n          <div class="kv"><span>Patokan per ').concat(esc(AY.satuan), "</span><span>").concat(rp(S.set.ayamPatokan), '</span></div>\n          <div class="kv" style="font-weight:700"><span>Harga beli terbaru</span><span>').concat(rp(terbaru), '</span></div><div class="kv small muted"><span>1 ').concat(esc(AY.satuan), " jadi ").concat(AY.isi, " ").concat(esc(AY.unit), "</span><span>").concat(rp(H.baru), "/").concat(esc(AY.unit), '</span></div>\n          <p class="note ').concat(H.tinjau ? "warn" : "", '">').concat(H.tinjau ? "! Modal naik ".concat(String(H.persen).replace(".", ","), "% (").concat(rp(H.naikPotong), "/potong). Tinjau harga lauk ayam &amp; ganti sisipan kartu etalase.") : "\u2713 Modal ".concat(rp(H.baru), "/potong. Belum melewati ambang ").concat(Math.round(S.set.ambang * 100), "%."), "</p>\n          ").concat(H.tinjau ? '<button class="btn sm" data-a="jadikanPatokan">Harga menu sudah disesuaikan \u2192 jadikan patokan</button>' : "", "\n        </section>\n      </div>\n    </div></div>");
+  return '<div class="page" data-keep="page-untung">\n    <div class="ph"><h1>Untung '.concat(esc(namaBulan(bulan)), '</h1>\n      <div class="row" style="gap:var(--s2)"><button class="btn sm" data-a="bulan" data-v="-1" aria-label="Bulan sebelumnya">\u2039 Sebelumnya</button><button class="btn sm" data-a="bulan" data-v="1" ').concat(bulan >= today.slice(0, 7) ? "disabled" : "", ' aria-label="Bulan berikutnya">Berikutnya \u203A</button></div></div>\n    <div class="kpis k3">\n      <div class="kpi"><span class="label">Uang masuk</span><span class="v">').concat(rps(L.masuk), '</span><span class="small muted">dari ').concat(L.jumlah, ' transaksi</span></div>\n      <div class="kpi"><span class="label">Uang keluar</span><span class="v">').concat(rps(L.kel), '</span><span class="small muted">').concat(L.keluarList.length, ' catatan belanja</span></div>\n      <div class="kpi dark"><span class="label">Untung bersih (masuk \u2212 keluar)</span><span class="v">').concat(rps(L.untung), '</span><span class="small muted">margin ').concat(L.margin, "% \xB7 rata-rata ").concat(rps(L.rata), ' per hari buka</span></div>\n    </div>\n    <div class="cols">\n      <section class="panel">\n        <div class="ph"><h2>Untung per hari</h2><div class="legend"><span><i style="background:var(--peach)"></i>Hari biasa</span><span><i style="background:var(--purple)"></i>Hari ini</span><span><i style="background:transparent;border-top:2px dashed var(--muted);border-radius:0;height:0"></i>Rata-rata</span></div></div>\n        <div class="chart"><div class="bars dense" role="img" aria-label="Untung bersih per hari bulan ').concat(esc(namaBulan(bulan)), '">').concat(L.rata > 0 ? '<div class="avg" style="bottom:'.concat(avgPos, '%"><span>').concat(rps(L.rata), "</span></div>") : "").concat(L.perHari.map((h) => '<div class="b" title="'.concat(h.d, ": ").concat(rp(h.untung), '"><i style="height:').concat(h.untung > 0 ? Math.round(h.untung / max * 92) : 0, "%;").concat(h.d === today ? "background:var(--purple)" : "", '"></i></div>')).join(""), '</div>\n        <div class="axis"><span style="text-align:left">1</span><span>8</span><span>15</span><span>22</span><span style="text-align:right">').concat(L.perHari.length, '</span></div></div>\n        <p class="note">Hari dengan belanja besar (beras, gas, gaji mingguan) bisa terlihat rendah atau kosong. Itu wajar karena untung dihitung per hari dari uang masuk dikurangi uang keluar hari itu.</p>\n      </section>\n      <div class="stack">\n        <section class="panel">\n          <div class="ph"><h2>Uang keluar ke mana?</h2><button class="btn sm" data-a="go" data-v="keluar">Lihat rincian</button></div>\n          ').concat(L.kel ? '<div class="split" role="img" aria-label="Komposisi uang keluar">'.concat(L.perKat.map((k) => '<i style="width:'.concat(pct(k.n, L.kel), "%;background:").concat(KAT_KELUAR[k.c][1], '"></i>')).join(""), '</div>\n          <table class="data"><tbody>').concat(L.perKat.map((k) => '<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;background:'.concat(KAT_KELUAR[k.c][1], '"></i>').concat(KAT_KELUAR[k.c][0], '</td><td class="r muted">').concat(pct(k.n, L.kel), '%</td><td class="r"><b>').concat(rp(k.n), "</b></td></tr>")).join(""), "</tbody></table>") : '<div class="empty"><b>Belum ada uang keluar bulan ini.</b><span>Catat belanja pasar, gas, dan gaji di tab Stok &amp; Belanja.</span></div>', '\n        </section>\n        <section class="panel" ').concat(H.tinjau ? 'style="box-shadow:inset 0 0 0 2px var(--coral)"' : "", '>\n          <div class="ph"><h2>Harga ayam</h2><button class="btn sm" data-a="formAyam">Perbarui harga</button></div>\n          <div class="kv"><span>Patokan per ').concat(esc(AY.satuan), "</span><span>").concat(rp(S.set.ayamPatokan), '</span></div>\n          <div class="kv" style="font-weight:700"><span>Harga beli terbaru</span><span>').concat(rp(terbaru), '</span></div><div class="kv small muted"><span>1 ').concat(esc(AY.satuan), " jadi ").concat(AY.isi, " ").concat(esc(AY.unit), "</span><span>").concat(rp(H.baru), "/").concat(esc(AY.unit), '</span></div>\n          <p class="note ').concat(H.tinjau ? "warn" : "", '">').concat(H.tinjau ? "! Modal naik ".concat(String(H.persen).replace(".", ","), "% (").concat(rp(H.naikPotong), "/potong). Tinjau harga lauk ayam &amp; ganti sisipan kartu etalase.") : "\u2713 Modal ".concat(rp(H.baru), "/potong. Belum melewati ambang ").concat(Math.round(S.set.ambang * 100), "%."), "</p>\n          ").concat(H.tinjau ? '<button class="btn sm" data-a="jadikanPatokan">Harga menu sudah disesuaikan \u2192 jadikan patokan</button>' : "", "\n        </section>\n      </div>\n    </div></div>");
 }
 const RESI_LBL = { cetak: ["\u2399 Dicetak", "info"], wa: ["WA terkirim", "ok"], rangkap: ["\u29C9 Rangkap", "warn"], tidak: ["Tanpa resi", "mute"] };
 function rwDetail(sel) {
@@ -1161,7 +1381,7 @@ function vProfil() {
   var _a;
   const s = S.set, tab = S.profilTab, tiles = [["toko", "T", "Info toko", "Nama, alamat, WA, jam buka"], ["menu", "Rp", "Menu & harga", "".concat(S.menu.filter((m) => m.aktif).length, " menu aktif \xB7 foto \xB7 resep")], ["bahan", "B", "Modal (HPP)", "".concat(S.bahan.length, " bahan \xB7 biaya bersama ").concat(rps(totalOverhead()), "/hari")], ["kasir", "K", "Kasir & PIN", "Kasir aktif: ".concat(s.kasir)], ["resi", "\u2399", "Resi & jam ramai", "Teks resi, jam ramai, ambang harga"], ["data", "\u21EA", "Data & cadangan", "Ekspor CSV, backup, data contoh"], ["pasang", "\u2193", "Pasang di tablet", "Cara install & offline"]], f = (k, l, type = "text", extra = "") => '<label class="field">'.concat(l, '<input id="set-').concat(k, '" type="').concat(type, '" data-i="set" data-k="').concat(k, '" value="').concat(esc(s[k]), '" ').concat(extra, "></label>");
   let body = "";
-  if (tab === "toko" && (body = '<h2>Info toko</h2><div class="formgrid">'.concat(f("namaToko", "Nama toko")).concat(f("pemilik", "Pemilik")).concat(f("alamat", "Alamat (tampil di resi)")).concat(f("wa", "No. WhatsApp toko", "tel")).concat(f("jamBuka", "Jam buka", "number", 'min="0" max="23"')).concat(f("jamTutup", "Jam tutup", "number", 'min="1" max="24"')).concat(f("modalAwal", "Modal awal laci (Rp)", "number", 'min="0" step="1000"')).concat(f("ayamPatokan", "Harga ayam patokan / ekor", "number", 'min="0" step="500"'), '</div><p class="small muted">Perubahan tersimpan otomatis.</p>')), tab === "menu" && (body = '<div class="ph"><h2>Menu &amp; harga</h2><button class="btn sm pri" data-a="formMenu">+ Tambah menu</button></div>\n    <p class="small muted">Ketuk kotak foto untuk memotret atau memilih foto lauk. Foto diperkecil otomatis dan disimpan di tablet. Modal dihitung otomatis dari resep (bahan \xD7 harga per satuan) + biaya bersama. Ketuk angka modal untuk mengatur resep.</p>\n    <div class="mrow h"><span>Foto</span><span>Menu</span><span>Harga jual</span><span>Modal/porsi</span><span>Aktif</span></div>\n    '.concat(KATEGORI.map(([k, l]) => '<h3 style="padding-top:var(--s3);color:var(--purple-d)">'.concat(l, "</h3>") + S.menu.filter((m) => m.kat === k).map((m) => '<div class="mrow">\n      <span style="display:flex;flex-direction:column;align-items:center;gap:2px"><label class="thumb" style="'.concat(m.foto ? "background-image:url(".concat(m.foto, ");border-style:solid") : "", '" title="Ganti foto ').concat(esc(m.nama), '">').concat(m.foto ? "" : "+ Foto", '<input type="file" accept="image/*" data-i="menuFoto" data-id="').concat(m.id, '" hidden aria-label="Foto ').concat(esc(m.nama), '"></label>').concat(m.foto ? '<button class="linkbtn" data-a="hapusFoto" data-id="'.concat(m.id, '">hapus</button>') : "", '</span>\n      <span style="min-width:0"><b class="clamp2" style="font-weight:600" title="').concat(esc(m.nama), '">').concat(esc(m.nama), "</b>").concat(m.diubah ? '<span class="small muted">harga diubah '.concat(esc(hariPendek(m.diubah)), "</span>") : "", '</span>\n      <label><span class="sr">Harga ').concat(esc(m.nama), '</span><input id="h-').concat(m.id, '" class="inp num" type="number" step="500" min="0" data-i="menuHarga" data-id="').concat(m.id, '" value="').concat(m.harga, '"></label>' + (m.nasi ? '<label class="small muted" style="display:block;margin-top:4px">Tanpa nasi<input id="ht-' + m.id + '" class="inp num" type="number" step="500" min="0" data-i="menuHargaTn" data-id="' + m.id + '" value="' + (m.hargaTanpa || 0) + '"></label>' : '') + '\n      ').concat((() => {
+  if (tab === "toko" && (body = '<h2>Info toko</h2><div class="formgrid">'.concat(f("namaToko", "Nama toko")).concat(f("pemilik", "Pemilik")).concat(f("alamat", "Alamat (tampil di resi)")).concat(f("wa", "No. WhatsApp toko", "tel")).concat(f("jamBuka", "Jam buka", "number", 'min="0" max="23"')).concat(f("jamTutup", "Jam tutup", "number", 'min="1" max="24"')).concat(f("modalAwal", "Modal awal laci (Rp)", "number", 'min="0" step="1000"')).concat(f("ayamPatokan", "Harga ayam patokan / ekor", "number", 'min="0" step="500"'), '</div><p class="small muted">Perubahan tersimpan otomatis.</p>').concat(panelTema()).concat(panelQris())), tab === "menu" && (body = '<div class="ph"><h2>Menu &amp; harga</h2><button class="btn sm pri" data-a="formMenu">+ Tambah menu</button></div>\n    <p class="small muted">Ketuk kotak foto untuk memotret atau memilih foto lauk. Foto diperkecil otomatis dan disimpan di tablet. Modal dihitung otomatis dari resep (bahan \xD7 harga per satuan) + biaya bersama. Ketuk angka modal untuk mengatur resep.</p>\n    <div class="mrow h"><span>Foto</span><span>Menu</span><span>Harga jual</span><span>Modal/porsi</span><span>Aktif</span></div>\n    '.concat(KATEGORI.map(([k, l]) => '<h3 style="padding-top:var(--s3);color:var(--purple-d)">'.concat(l, "</h3>") + S.menu.filter((m) => m.kat === k).map((m) => '<div class="mrow">\n      <span style="display:flex;flex-direction:column;align-items:center;gap:2px"><label class="thumb" style="'.concat(fotoMenu(m) ? "background-image:url(".concat(fotoMenu(m), ");border-style:solid") : "", '" title="Ganti foto ').concat(esc(m.nama), '">').concat(fotoMenu(m) ? "" : "+ Foto", '<input type="file" accept="image/*" data-i="menuFoto" data-id="').concat(m.id, '" hidden aria-label="Foto ').concat(esc(m.nama), '"></label>').concat(m.foto ? '<button class="linkbtn" data-a="hapusFoto" data-id="'.concat(m.id, '">hapus</button>') : "", '</span>\n      <span style="min-width:0"><b class="clamp2" style="font-weight:600" title="').concat(esc(m.nama), '">').concat(esc(m.nama), "</b>").concat(m.diubah ? '<span class="small muted">harga diubah '.concat(esc(hariPendek(m.diubah)), "</span>") : "", '</span>\n      <label><span class="sr">Harga ').concat(esc(m.nama), '</span><input id="h-').concat(m.id, '" class="inp num" type="number" step="500" min="0" data-i="menuHarga" data-id="').concat(m.id, '" value="').concat(m.harga, '"></label>' + (m.nasi ? '<label class="small muted" style="display:block;margin-top:4px">Tanpa nasi<input id="ht-' + m.id + '" class="inp num" type="number" step="500" min="0" data-i="menuHargaTn" data-id="' + m.id + '" value="' + (m.hargaTanpa || 0) + '"></label>' : '') + '\n      ').concat((() => {
     const r = rincianModal(m);
     return '<button class="btn sm" style="justify-content:space-between;font-variant-numeric:tabular-nums" data-a="formResep" data-id="'.concat(m.id, '" aria-label="Atur resep dan modal ').concat(esc(m.nama), '"><span>').concat(m.modal || r.otomatis ? rp(m.modal) : "Isi modal", '</span><span class="small muted">').concat(r.otomatis ? "auto" : m.modal ? "manual" : "!", "</span></button>");
   })(), '\n      <button class="switch ').concat(m.aktif ? "on" : "", '" role="switch" aria-checked="').concat(m.aktif, '" data-a="menuAktif" data-id="').concat(m.id, '" aria-label="Tampilkan ').concat(esc(m.nama), ' di kasir"></button></div>')).join("")).join(""))), tab === "bahan") {
@@ -1169,13 +1389,17 @@ function vProfil() {
     body = '<div class="ph"><h2>Bahan baku</h2><button class="btn sm pri" data-a="tambahBahan">+ Tambah bahan</button></div>\n    <p class="small muted">Isi harga beli seperti di nota pasar, lalu \u201Cjadi berapa\u201D saat dipakai. Contoh: ayam 1 kg Rp34.000 jadi 8 potong \u2192 Rp4.250 per potong. Modal semua menu yang memakai bahan itu ikut berubah otomatis.</p>\n    <div style="overflow-x:auto"><table class="data" style="font-size:14px"><thead><tr><th scope="col">Bahan</th><th scope="col" class="r">Harga beli</th><th scope="col">Per</th><th scope="col" class="r">Jadi</th><th scope="col">Satuan pakai</th><th scope="col" class="r">= Per satuan</th><th scope="col"><span class="sr">Hapus</span></th></tr></thead><tbody>\n    '.concat(S.bahan.map((b) => '<tr>\n      <td><label class="sr" for="bn-'.concat(b.id, '">Nama bahan</label><input id="bn-').concat(b.id, '" class="inp" style="min-height:40px;font-size:14px;min-width:110px;width:100%" data-i="bahan" data-id="').concat(b.id, '" data-k="nama" value="').concat(esc(b.nama), '"></td>\n      <td><label class="sr" for="bh-').concat(b.id, '">Harga beli ').concat(esc(b.nama), '</label><input id="bh-').concat(b.id, '" class="inp num r" style="min-height:40px;font-size:14px;width:96px" type="number" step="500" min="0" data-i="bahan" data-id="').concat(b.id, '" data-k="harga" value="').concat(b.harga, '"></td>\n      <td><label class="sr" for="bs-').concat(b.id, '">Satuan beli</label><input id="bs-').concat(b.id, '" class="inp" style="min-height:40px;font-size:14px;width:64px" data-i="bahan" data-id="').concat(b.id, '" data-k="satuan" value="').concat(esc(b.satuan), '"></td>\n      <td><label class="sr" for="bi-').concat(b.id, '">Jadi berapa</label><input id="bi-').concat(b.id, '" class="inp num r" style="min-height:40px;font-size:14px;width:56px" type="number" min="1" data-i="bahan" data-id="').concat(b.id, '" data-k="isi" value="').concat(b.isi, '"></td>\n      <td><label class="sr" for="bu-').concat(b.id, '">Satuan pakai</label><input id="bu-').concat(b.id, '" class="inp" style="min-height:40px;font-size:14px;width:84px" data-i="bahan" data-id="').concat(b.id, '" data-k="unit" value="').concat(esc(b.unit), '"></td>\n      <td class="r num"><b id="bpu-').concat(b.id, '">').concat(rp(Math.round(hargaUnit(b))), '</b></td>\n      <td><button class="linkbtn" data-a="hapusBahan" data-id="').concat(b.id, '" aria-label="Hapus ').concat(esc(b.nama), '">hapus</button></td></tr>')).join(""), '</tbody></table></div>\n    <div class="ph" style="margin-top:var(--s3)"><h2>Biaya bersama per hari</h2><button class="btn sm" data-a="tambahOverhead">+ Tambah biaya</button></div>\n    <p class="small muted">Bumbu, minyak, gas, dan listrik dipakai bersama untuk semua masakan, jadi tidak dihitung per porsi langsung. Isi perkiraan biaya per hari; aplikasi membaginya rata ke setiap porsi lauk, pendamping, dan paket. Nasi &amp; minuman hanya dihitung dari bahannya. Gaji tidak dimasukkan di sini (dicatat sebagai uang keluar di layar Untung).</p>\n    <table class="data"><tbody>').concat(S.overhead.map((o) => '<tr><td><label class="sr" for="on-'.concat(o.id, '">Nama biaya</label><input id="on-').concat(o.id, '" class="inp" style="min-height:40px;font-size:14px" data-i="overhead" data-id="').concat(o.id, '" data-k="nama" value="').concat(esc(o.nama), '"></td>\n      <td class="r"><label class="sr" for="op-').concat(o.id, '">Biaya per hari ').concat(esc(o.nama), '</label><input id="op-').concat(o.id, '" class="inp num r" style="min-height:40px;font-size:14px;width:130px" type="number" step="1000" min="0" data-i="overhead" data-id="').concat(o.id, '" data-k="perHari" value="').concat(o.perHari, '"></td>\n      <td><button class="linkbtn" data-a="hapusOverhead" data-id="').concat(o.id, '" aria-label="Hapus ').concat(esc(o.nama), '">hapus</button></td></tr>')).join(""), '</tbody></table>\n    <div class="panel" style="background:var(--bg);gap:var(--s2)">\n      <div class="kv"><span>Total biaya bersama / hari</span><b id="ohTot">').concat(rp(totalOverhead()), '</b></div>\n      <div class="kv"><span>Porsi masakan / hari ').concat(P.auto ? "(rata-rata ".concat(P.hari || 0, " hari terakhir)") : "(diisi manual)", "</span><b>").concat(P.n, '</b></div>\n      <label class="field">Isi manual porsi per hari (0 = otomatis dari penjualan)<input id="set-porsiHari" type="number" min="0" data-i="porsiHari" value="').concat(S.set.porsiHari, '"></label>\n      <div class="kv" style="font-weight:700;border-top:1px solid var(--line);padding-top:var(--s2)"><span>= Biaya bersama per porsi</span><span id="ohPorsi">').concat(rp(oh), "</span></div>\n    </div>");
   }
   tab === "bahan" && (body = vBahan());
-  if (tab === "kasir" && (body = '<h2>Kasir &amp; PIN</h2><div class="formgrid">'.concat(f("kasir", "Nama kasir yang sedang bertugas"), '</div>\n    <div class="note"><b>PIN pemilik</b> dipakai untuk membatalkan transaksi dan menghapus data. PIN awal 1234, segera ganti.</div><button class="btn" data-a="formPin">Ganti PIN pemilik</button>')), tab === "resi" && (body = '<h2>Resi &amp; jam ramai</h2><div class="formgrid">'.concat(f("kakiResi", "Teks kaki resi"), '<label class="field">Jam ramai (cth: 12-14, 18-20)<input id="set-ramai" data-i="ramai" value="').concat(esc(s.ramai.map((r) => r.join("-")).join(", ")), '"></label>\n    <label class="field">Ambang peringatan harga (%)<input id="set-ambang" type="number" min="1" max="100" data-i="ambang" value="').concat(Math.round(s.ambang * 100), '"></label>').concat(f("potong", "Potong ayam per ekor", "number", 'min="1" max="16"'), '</div>\n    <h3>Contoh resi</h3><div class="paper">').concat(esc(resiTeks({ nomor: "A-001", tanggal: hariIni(), waktu: isoNow(), jenis: "makan", meja: "1", kasir: s.kasir, items: [{ nama: "Nasi Putih", harga: 6e3, qty: 1 }, { nama: "Ayam Pop", harga: 18e3, qty: 1 }], total: 24e3, metode: "tunai", dibayar: 5e4, kembalian: 26e3, status: "lunas" }, s)), "</div>")), tab === "data") {
+  if (tab === "kasir" && (body = '<h2>Kasir &amp; PIN</h2><div class="formgrid">'.concat(f("kasir", "Nama kasir yang sedang bertugas"), '</div>' + notaHP() + '\n    <div class="note"><b>PIN pemilik</b> dipakai untuk membatalkan transaksi dan menghapus data. PIN awal 1234, segera ganti.</div><button class="btn" data-a="formPin">Ganti PIN pemilik</button>')), tab === "resi" && (body = '<h2>Resi &amp; jam ramai</h2><div class="formgrid">'.concat(f("kakiResi", "Teks kaki resi"), '<label class="field">Jam ramai (cth: 12-14, 18-20)<input id="set-ramai" data-i="ramai" value="').concat(esc(s.ramai.map((r) => r.join("-")).join(", ")), '"></label>\n    <label class="field">Ambang peringatan harga (%)<input id="set-ambang" type="number" min="1" max="100" data-i="ambang" value="').concat(Math.round(s.ambang * 100), '"></label>').concat(f("potong", "Potong ayam per ekor", "number", 'min="1" max="16"'), '</div>\n    <h3>Contoh resi</h3><div class="paper">').concat(esc(resiTeks({ nomor: "A-001", tanggal: hariIni(), waktu: isoNow(), jenis: "makan", meja: "1", kasir: s.kasir, items: [{ nama: "Nasi Putih", harga: 6e3, qty: 1 }, { nama: "Ayam Pop", harga: 18e3, qty: 1 }], total: 24e3, metode: "tunai", dibayar: 5e4, kembalian: 26e3, status: "lunas" }, s)), "</div>")), tab === "data") {
     const first = S.tx.reduce((m, t) => !m || t.tanggal < m ? t.tanggal : m, null);
     body = '<h2>Data &amp; cadangan</h2>' + infoToko() + '\n    <p class="note">'.concat(S.tx.length, " transaksi \xB7 ").concat(S.keluar.length, " uang keluar \xB7 ").concat(S.hari.length, " hari ditutup").concat(first ? " \xB7 sejak " + esc(hariPendek(first)) : "", '</p>\n    <div class="note ').concat(S.set.lastBackup || CL.on ? "" : "warn", '">' + (CL.on ? '<b>Database toko aktif.</b> Semua HP dengan kode toko ini memakai data yang sama. Tetap bisa dipakai offline; perubahan dikirim otomatis saat ada sinyal. Cadangan tetap berguna sebagai arsip.' : '<b>Aturan pakai: satu tablet kasir = satu-satunya tempat mencatat.</b> Semua transaksi hanya diinput di tablet ini (offline, tidak butuh sinyal). HP pemilik tidak dipakai untuk input. Untuk pindah/ganti tablet: Cadangkan di tablet lama \u2192 Pulihkan di tablet baru.') + ' Cadangan terakhir: <b>').concat(S.set.lastBackup ? esc(hariPendek(S.set.lastBackup.slice(0, 10))) + " " + jamMenit(S.set.lastBackup) : "belum pernah", '</b>.</div>\n    <div class="tiles">\n      <button class="tile" data-a="eksporCSV"><span class="ic">CSV</span><span><b>Ekspor transaksi</b><br><span class="small muted">Buka di Excel / Google Sheets</span></span></button>\n      <button class="tile" data-a="backup"><span class="ic">\u21EA</span><span><b>Cadangkan semua data</b><br><span class="small muted">File .json, simpan di Drive</span></span></button>\n      <label class="tile" style="cursor:pointer"><span class="ic">\u21E9</span><span><b>Pulihkan dari cadangan</b><br><span class="small muted">Pilih file .json</span></span><input id="restore" type="file" accept="application/json,.json" data-i="restore" hidden></label>\n      ').concat(S.contoh ? '<button class="tile" data-a="hapusContoh"><span class="ic" style="background:var(--coral-t);color:var(--coral-x)">\u2715</span><span><b>Hapus data contoh</b><br><span class="small muted">Mulai pakai data asli toko</span></span></button>' : '<button class="tile" data-a="isiContoh"><span class="ic">\uFF0B</span><span><b>Isi data contoh 30 hari</b><br><span class="small muted">Untuk demo presentasi</span></span></button>', '\n    </div>\n    <button class="btn sm" style="align-self:flex-start;color:var(--coral-x)" data-a="formReset">Hapus semua data (perlu PIN)</button>');
   }
-  return tab === "pasang" && (body = '<h2>Pasang di tablet</h2>\n    <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:var(--s2);line-height:1.5">\n      <li>Buka alamat aplikasi ini di <b>Chrome</b> (Android) atau <b>Safari</b> (iPad).</li>\n      <li>Chrome: menu \u22EE \u2192 <b>Instal aplikasi</b>. Safari: Bagikan \u2192 <b>Tambah ke Layar Utama</b>.</li>\n      <li>Buka dari ikon \u201CKasir PG\u201D. Setelah dibuka sekali, aplikasi tetap jalan tanpa internet.</li>\n      <li>' + (CL.on ? 'Data tersimpan di database toko dan sama di semua HP yang memakai kode toko ini.' : 'Data tersimpan di tablet ini. Cadangkan rutin lewat <b>Data &amp; cadangan</b>.') + '</li>\n      <li>Biarkan jam tablet otomatis (zona WIB). Hari ditutup &amp; dibuka sendiri pukul 00.00.</li>\n    </ol>\n    <div class="kv note"><span>Siap offline</span><b>'.concat("serviceWorker" in navigator && navigator.serviceWorker.controller ? "\u2713 Ya" : "Muat ulang sekali saat online", '</b></div>\n    <div class="kv note"><span>Penyimpanan</span><b>').concat(idb ? S.persist ? "\u2713 Permanen" : "\u2713 Di perangkat" : "! Tidak tersedia, data hilang saat ditutup", "</b></div>")), '<div class="page" data-keep="page-profil"><div class="cols side">\n    <div class="stack">\n      <section class="panel dark">\n        <div class="row" style="justify-content:flex-start;gap:var(--s4)"><div style="width:64px;height:64px;border-radius:var(--r-lg);background:var(--purple);box-shadow:0 0 0 3px var(--peach);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;flex:none">PG</div>\n          <div style="min-width:0"><h2>'.concat(esc(s.namaToko), '</h2><span class="small muted">Pemilik: ').concat(esc(s.pemilik), "</span></div></div>\n        ").concat([["Alamat", s.alamat || "Belum diisi"], ["WhatsApp", s.wa || "Belum diisi"], ["Jam buka", "".concat(s.jamBuka, ".00 \u2013 ").concat(s.jamTutup, ".00")], ["Modal awal laci", rp(s.modalAwal)], ["Kasir bertugas", s.kasir], ["Hari aktif", "".concat(hariPendek(hariIni()), " \xB7 ").concat(((_a = S.aktif) == null ? void 0 : _a.status) === "tutup" ? "tutup" : "buka")]].map(([k, v]) => '<div class="kv small"><span class="muted">'.concat(k, '</span><b style="text-align:right">').concat(esc(v), "</b></div>")).join(""), '\n        <button class="btn ondark" data-a="go" data-v="hari">Tutup hari \u2192</button>\n      </section>\n      <nav class="tiles" aria-label="Bagian pengaturan" style="grid-template-columns:minmax(0,1fr)">').concat(tiles.map(([k, ic, t, d]) => '<button class="tile '.concat(tab === k ? "on" : "", '" data-a="profilTab" data-v="').concat(k, '" ').concat(tab === k ? 'aria-current="true"' : "", '><span class="ic" aria-hidden="true">').concat(ic, '</span><span style="min-width:0"><b>').concat(t, '</b><br><span class="small muted">').concat(esc(d), "</span></span></button>")).join(""), '</nav>\n    </div>\n    <section class="panel" id="profil-body">').concat(body, "</section>\n  </div></div>");
+  return tab === "pasang" && (body = '<h2>Pasang di tablet</h2>\n    <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:var(--s2);line-height:1.5">\n      <li>Buka alamat aplikasi ini di <b>Chrome</b> (Android) atau <b>Safari</b> (iPad).</li>\n      <li>Chrome: menu \u22EE \u2192 <b>Instal aplikasi</b>. Safari: Bagikan \u2192 <b>Tambah ke Layar Utama</b>.</li>\n      <li>Buka dari ikon \u201CKasir PG\u201D. Setelah dibuka sekali, aplikasi tetap jalan tanpa internet.</li>\n      <li>' + (CL.on ? 'Data tersimpan di database toko dan sama di semua HP yang memakai kode toko ini.' : 'Data tersimpan di tablet ini. Cadangkan rutin lewat <b>Data &amp; cadangan</b>.') + '</li>\n      <li>Biarkan jam tablet otomatis (zona WIB). Hari ditutup &amp; dibuka sendiri pukul 00.00.</li>\n    </ol>\n    <div class="kv note"><span>Siap offline</span><b>'.concat("serviceWorker" in navigator && navigator.serviceWorker.controller ? "\u2713 Ya" : "Muat ulang sekali saat online", '</b></div>\n    <div class="kv note"><span>Penyimpanan</span><b>').concat(idb ? S.persist ? "\u2713 Permanen" : "\u2713 Di perangkat" : "! Tidak tersedia, data hilang saat ditutup", "</b></div>")), '<div class="page" data-keep="page-profil"><div class="cols side">\n    <div class="stack">\n      <section class="panel dark">\n        <div class="row" style="justify-content:flex-start;gap:var(--s4)"><div style="width:64px;height:64px;border-radius:var(--r-lg);background:var(--purple);box-shadow:0 0 0 3px var(--peach);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;flex:none">PG</div>\n          <div style="min-width:0"><h2>'.concat(esc(s.namaToko), '</h2><span class="small muted">Pemilik: ').concat(esc(s.pemilik), "</span></div></div>\n        ").concat([["Alamat", s.alamat || "Belum diisi"], ["WhatsApp", s.wa || "Belum diisi"], ["Jam buka", "".concat(s.jamBuka, ".00 \u2013 ").concat(s.jamTutup, ".00")], ["Modal awal laci", rp(s.modalAwal)], ["Kasir bertugas", s.kasir], ["Hari aktif", "".concat(hariPendek(hariIni()), " \xB7 ").concat(((_a = S.aktif) == null ? void 0 : _a.status) === "tutup" ? "tutup" : "buka")]].map(([k, v]) => '<div class="kv small"><span class="muted">'.concat(k, '</span><b style="text-align:right">').concat(esc(v), "</b></div>")).join(""), '\n        <button class="btn ondark" data-a="go" data-v="hari">Lihat Hari Ini \u2192</button>\n      </section>\n      <nav class="tiles" aria-label="Bagian pengaturan" style="grid-template-columns:minmax(0,1fr)">').concat(tiles.map(([k, ic, t, d]) => '<button class="tile '.concat(tab === k ? "on" : "", '" data-a="profilTab" data-v="').concat(k, '" ').concat(tab === k ? 'aria-current="true"' : "", '><span class="ic" aria-hidden="true">').concat(ic, '</span><span style="min-width:0"><b>').concat(t, '</b><br><span class="small muted">').concat(esc(d), "</span></span></button>")).join(""), '</nav>\n    </div>\n    <section class="panel" id="profil-body">').concat(body, "</section>\n  </div></div>");
 }
 async function simpanTransaksi(lanjut) {
+  if (S.pendingId && !S.tx.some((x) => x.id === S.pendingId && x.status === "pending")) {
+    S.pendingId = null, S.cart = { items: [], jenis: "makan", meja: "", catatan: "" }, resetBayar(), go("kasir"), toast("Pesanan ini sudah dibayar atau dibatalkan di HP lain");
+    return;
+  }
   const total = cartTotal(), b = S.bayar, dib = b.metode === "tunai" ? parseInt(b.input || "0", 10) : total;
   if (validasi(b.metode, total, dib, b.cek).length) return;
   await cekPergantianHari();
@@ -1312,8 +1536,12 @@ const A = {
   jenis: (d) => {
     S.cart.jenis = d.v, render();
   },
-  simpanPending: async () => {
-    const total = cartTotal();
+  simpanPending: async (d) => {
+    if (S.pendingId && !S.tx.some((x) => x.id === S.pendingId && x.status === "pending")) {
+      S.pendingId = null, S.cart = { items: [], jenis: "makan", meja: "", catatan: "" }, resetBayar(), go("kasir"), toast("Pesanan ini sudah dibayar atau dibatalkan di HP lain");
+      return;
+    }
+    const total = cartTotal(), qr = !!(d && d.v === "qris");
     if (!total) return;
     await cekPergantianHari();
     const items = S.cart.items.map((it) => {
@@ -1321,9 +1549,51 @@ const A = {
       return { menuId: m.id, nama: m.nama, harga: m.harga, modal: m.modal, qty: it.qty, resep: (m.resep || []).map((r) => ({ bahanId: r.bahanId, qty: r.qty })) };
     }), lama = S.pendingId && S.tx.find((t) => t.id === S.pendingId && t.status === "pending");
     let t;
-    if (lama) t = Object.assign(lama, { jenis: S.cart.jenis, meja: S.cart.meja.trim(), catatan: S.cart.catatan.trim(), items, total }), await updateTx(t);
-    else t = { id: uid(), nomor: nomorBerikut(), tanggal: hariIni(), waktu: isoNow(), jenis: S.cart.jenis, meja: S.cart.meja.trim(), catatan: S.cart.catatan.trim(), items, total, metode: null, dibayar: 0, kembalian: 0, resi: "tidak", status: "pending", kasir: S.set.kasir }, S.tx.push(t), await dbPut("tx", t);
-    S.pendingId = null, S.cart = { items: [], jenis: "makan", meja: "", catatan: "" }, S.cartOpen = !1, resetBayar(), go("kasir"), toast("".concat(t.nomor, " disimpan \xB7 belum bayar ").concat(rp(total)));
+    if (lama) t = Object.assign(lama, { jenis: S.cart.jenis, meja: S.cart.meja.trim(), catatan: S.cart.catatan.trim(), items, total }), qr ? t.qrisTunggu = !0 : delete t.qrisTunggu, await updateTx(t);
+    else t = { id: uid(), nomor: nomorBerikut(), tanggal: hariIni(), waktu: isoNow(), jenis: S.cart.jenis, meja: S.cart.meja.trim(), catatan: S.cart.catatan.trim(), items, total, metode: null, dibayar: 0, kembalian: 0, resi: "tidak", status: "pending", kasir: S.set.kasir }, qr && (t.qrisTunggu = !0), S.tx.push(t), await dbPut("tx", t);
+    S.pendingId = null, S.cart = { items: [], jenis: "makan", meja: "", catatan: "" }, S.cartOpen = !1, resetBayar(), go("kasir"), toast(qr ? "".concat(t.nomor, " menunggu QRIS ").concat(rp(total)) : "".concat(t.nomor, " disimpan \xB7 belum bayar ").concat(rp(total))), qr && setTimeout(prosesQris, 300);
+  },
+  tema: (d) => {
+    S.set.tema = d.v, saveSetSoon(), terapkanTema(), render(), toast("Tema " + (TEMA.find((x) => x[0] === d.v) || TEMA[0])[1]);
+  },
+  qrisPending: (d) => {
+    const t = S.tx.find((x) => x.id === d.v && x.status === "pending");
+    if (!t) return;
+    showModal('<h2>'.concat(esc(t.nomor), " menunggu QRIS</h2>").concat(t.meja ? '<p class="small muted" style="margin:0">Meja ' + esc(t.meja) + "</p>" : "", '<div class="qbig">').concat(rp(t.total), '</div><p class="small muted" style="margin:0">Pembeli scan QRIS GoPay dan mengetik nominal persis seperti di atas. Tekan \u201CSudah masuk\u201D setelah notifikasi GoPay Merchant berbunyi.</p>\n    <div class="row"><button class="btn" data-a="close">Tutup</button><button class="btn" data-a="bukaPending" data-v="').concat(esc(t.id), '">Ubah / cara lain</button><button class="btn pri" data-a="lunasQrisManual" data-v="').concat(esc(t.id), '">Sudah masuk</button></div>'));
+  },
+  lunasQrisManual: async (d) => {
+    const t = S.tx.find((x) => x.id === d.v && x.status === "pending");
+    if (!t) return closeModal();
+    await lunasQris(t, null), closeModal(), toast("".concat(t.nomor, " lunas QRIS ").concat(rp(t.total))), render();
+  },
+  qrisLepas: (d) => {
+    const q = (S.qris || []).find((x) => x.id === d.v);
+    if (!q) return;
+    const n = q.nominal || nominalDari(q.teks), pd = pendingList();
+    showModal('<h2>QRIS masuk '.concat(rp(n), '</h2><p class="small muted" style="margin:0">Tidak ada pesanan menunggu QRIS dengan nominal ini. Pilih pesanan yang dibayar dengan uang ini, atau abaikan.</p><p class="small" style="margin:0">\u201C').concat(esc(q.teks || ""), "\u201D</p>").concat(pd.length ? '<div style="display:flex;flex-direction:column;gap:var(--s2)">' + pd.map((t) => '<button class="btn" style="justify-content:space-between" data-a="pasangQris" data-v="' + esc(q.id) + "|" + esc(t.id) + '"><span>' + esc(t.nomor) + (t.meja ? " \xB7 Meja " + esc(t.meja) : "") + "</span><b>" + rp(t.total) + "</b></button>").join("") + "</div>" : '<p class="small muted" style="margin:0">Belum ada pesanan yang belum dibayar.</p>', '<div class="row"><button class="btn" data-a="close">Tutup</button><button class="btn coral" data-a="abaikanQris" data-v="').concat(esc(q.id), '">Abaikan</button></div>'));
+  },
+  pasangQris: async (d) => {
+    const [qid, tid] = d.v.split("|"), q = (S.qris || []).find((x) => x.id === qid), t = S.tx.find((x) => x.id === tid && x.status === "pending");
+    if (!q || !t) return closeModal();
+    await lunasQris(t, q.teks || "QRIS"), t.qrisSelisih = (q.nominal || nominalDari(q.teks)) - t.total, await updateTx(t), await simpanQris(q.id, Object.assign({}, q, { dipakai: t.id, nomor: t.nomor })), closeModal(), toast("".concat(t.nomor, " lunas QRIS")), render();
+  },
+  abaikanQris: async (d) => {
+    const q = (S.qris || []).find((x) => x.id === d.v);
+    q && await simpanQris(q.id, Object.assign({}, q, { abaikan: !0 })), closeModal(), render();
+  },
+  qrisAktif: async () => {
+    if (!S.set.qrisOtomatis) {
+      if (!CL.on) return toast("QRIS otomatis butuh kode toko (Firebase)");
+      const tk = S.set.qrisToken || Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("");
+      S.set.qrisToken = tk, await saveMeta("qrisToken", tk);
+    }
+    S.set.qrisOtomatis = !S.set.qrisOtomatis, saveSetSoon(), render();
+  },
+  ujiQris: async () => {
+    const teks = $("#qrUji").value.trim(), n = nominalDari(teks);
+    if (!n) return toast("Nominal tidak terbaca dari teks itu");
+    const id = "uji-" + uid(), o = { teks, nominal: n, dibuat: isoNow(), uji: !0 };
+    CL.on ? await simpanQris(id, o) : (S.qris = [...S.qris || [], Object.assign(o, { id })]), await prosesQris(), toast("Terbaca: " + rp(n)), render();
   },
   bukaPending: (d) => {
     const t = S.tx.find((x) => x.id === d.v && x.status === "pending");
@@ -1353,6 +1623,125 @@ const A = {
   milik: (d) => {
     const i = d.v.lastIndexOf("|"), k = d.v.slice(0, i), o = +d.v.slice(i + 1), m = S.bayar.milik;
     m[k] === o ? delete m[k] : m[k] = o, render();
+  },
+  previewHari: (d) => {
+    const tg = d.v, rs = ringkasHari(S.tx, tg), rec = S.hari.find((h) => h.tanggal === tg) || {}, tot = rs.jumlah ? rs.total : rec.total || 0, tun = rs.jumlah ? rs.tunai : rec.tunai || 0, qr = rs.jumlah ? rs.qris : rec.qris || 0, pT = pct(tun, tot),
+      laris = Object.values(rs.tx.reduce((m, x) => (x.items.forEach((i) => { m[i.nama] = m[i.nama] || { nama: i.nama, q: 0 }; m[i.nama].q += i.qty; }), m), {})).sort((a, b) => b.q - a.q).slice(0, 3),
+      bel = S.keluar.filter((k) => k.tanggal === tg && k.nominal > 0), totBel = bel.reduce((s, k) => s + k.nominal, 0), nPat = rs.tx.filter((x) => x.metode === "patungan").length;
+    showModal('<h2>'.concat(esc(hariPanjang(tg)), '</h2>\n    <div class="kpis" style="grid-template-columns:1fr 1fr"><div class="kpi main" style="grid-column:span 2"><span class="label">Pendapatan</span><span class="v">').concat(rp(tot), '</span><span class="small">').concat(rs.jumlah || rec.jumlah || 0, " transaksi \xB7 ").concat(rs.porsi || rec.porsi || 0, ' porsi</span></div><div class="kpi"><span class="label">Tunai</span><span class="v" style="font-size:20px">').concat(rp(tun), '</span><span class="small muted">').concat(pT, '%</span></div><div class="kpi"><span class="label">QRIS</span><span class="v" style="font-size:20px">').concat(rp(qr), '</span><span class="small muted">').concat(tot ? 100 - pT : 0, "%").concat(nPat ? " \xB7 " + nPat + " patungan" : "", '</span></div></div>\n    <div style="display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)"><i style="width:').concat(pT, '%;background:var(--purple)"></i><i style="width:').concat(tot ? 100 - pT : 0, '%;background:var(--peach)"></i></div>\n    ').concat(laris.length ? '<div><b class="small">Terlaris</b>' + laris.map((x, i) => '<div class="kv small"><span>' + (i + 1) + ". " + esc(x.nama) + '</span><span class="num">' + x.q + " porsi</span></div>").join("") + "</div>" : "", totBel ? '<div class="kv small" style="border-top:1px solid var(--line);padding-top:var(--s2)"><span>Belanja hari itu (' + bel.length + ')</span><span class="num">' + rp(totBel) + '</span></div><div class="kv small" style="font-weight:700"><span>Pendapatan − belanja</span><span class="num">' + rp(tot - totBel) + "</span></div>" : "", '\n    <div class="row"><button class="btn" data-a="close">Tutup</button><button class="btn pri" data-a="bukaTglTutup" data-v="').concat(tg, '">Lihat semua transaksi</button></div>'));
+  },
+  bukaTglTutup: (d) => {
+    closeModal(), A.bukaTgl(d);
+  },
+  katStok: (d) => {
+    S.katStok = d.v, render();
+  },
+  keKeranjang: () => {
+    const el = document.getElementById("keranjang");
+    el && el.scrollIntoView({ behavior: "smooth", block: "start" });
+  },
+  formBeli: (d) => {
+    const b = bahanById(d.v);
+    if (!b) return;
+    const st = hitungStok(S.bahan, S.keluar, S.tx, hariIni())[b.id];
+    S.beli = { id: b.id, jml: 1, mode: b.isi > 1 ? "beli" : "unit", hmode: "satuan", harga: b.harga || "", laci: !1 }, A.renderBeli(st);
+  },
+  renderBeli: (st) => {
+    const f = S.beli, b = bahanById(f.id);
+    if (!f || !b) return;
+    st = st || hitungStok(S.bahan, S.keluar, S.tx, hariIni())[b.id];
+    const satuan = f.mode === "beli" ? b.satuan : b.unit, unitMasuk = f.mode === "beli" ? f.jml * b.isi : f.jml, nBeli = f.mode === "beli" ? f.jml : f.jml / (b.isi || 1), h = parseInt(String(f.harga).replace(/\D/g, ""), 10) || 0, total = f.hmode === "total" ? h : Math.round(h * f.jml), hSat = nBeli > 0 ? Math.round(total / nBeli) : 0, beda = b.harga > 0 && hSat > 0 ? hSat - b.harga : 0;
+    showModal('<h2>Beli '.concat(esc(b.nama), '</h2><p class="small muted" style="margin:0">Sisa sekarang ').concat(st && st.mulai ? st.sisa + " " + esc(b.unit) : "belum dicatat", '</p>\n    <span class="label">Jumlah beli</span><div class="step"><button class="pmin" data-a="beliJml" data-v="-1" aria-label="Kurangi">−</button><label class="sr" for="bJml">Jumlah</label><input id="bJml" inputmode="decimal" value="').concat(f.jml, '" data-i="beliIsi" data-k="jml"><button class="pplus" data-a="beliJml" data-v="1" aria-label="Tambah">+</button></div>\n    ').concat(b.isi > 1 ? '<div class="seg" role="group" aria-label="Satuan"><button class="' + (f.mode === "beli" ? "on" : "") + '" data-a="beliMode" data-v="beli">' + esc(b.satuan) + '</button><button class="' + (f.mode === "unit" ? "on" : "") + '" data-a="beliMode" data-v="unit">' + esc(b.unit) + "</button></div>" : "", '<p class="small muted" style="margin:0">= +').concat(Math.round(unitMasuk * 100) / 100, " ").concat(esc(b.unit), " masuk stok").concat(b.isi > 1 ? " (1 " + esc(b.satuan) + " = " + b.isi + " " + esc(b.unit) + ")" : "", '</p>\n    <span class="label">Harga</span><div class="seg" role="group" aria-label="Cara isi harga"><button class="').concat(f.hmode === "satuan" ? "on" : "", '" data-a="beliHmode" data-v="satuan">Per ').concat(esc(satuan), '</button><button class="').concat(f.hmode === "total" ? "on" : "", '" data-a="beliHmode" data-v="total">Total nota</button></div>\n    <label class="sr" for="bHrg">Harga</label><input id="bHrg" class="inp" inputmode="numeric" placeholder="Rp" value="').concat(f.harga, '" data-i="beliIsi" data-k="harga" style="font-size:20px;font-weight:700">\n    ').concat(beda ? '<p class="note ' + (beda > 0 ? "warn" : "") + '" style="margin:0"><b>' + (beda > 0 ? "Naik " : "Turun ") + rp(Math.abs(beda)) + " dari biasanya</b> (biasanya " + rp(b.harga) + " / " + esc(b.satuan) + ")</p>" : "", '\n    <div class="row" style="justify-content:space-between"><span>Diambil dari uang laci</span><button class="switch ').concat(f.laci ? "on" : "", '" role="switch" aria-checked="').concat(f.laci, '" data-a="beliLaci" aria-label="Diambil dari uang laci"></button></div>\n    <div class="row"><button class="btn" data-a="close">Batal</button><button class="btn pri" data-a="beliMasuk" ').concat(total > 0 && f.jml > 0 ? "" : "disabled", ">Masukkan ke keranjang \xB7 ").concat(rp(total), "</button></div>"));
+    const el = document.getElementById(S.beliFokus || "bJml");
+    el && (el.focus(), el.setSelectionRange && el.setSelectionRange(el.value.length, el.value.length));
+  },
+  beliJml: (d) => {
+    S.beli.jml = Math.max(0, Math.round(((+S.beli.jml || 0) + +d.v) * 10) / 10), S.beliFokus = "bJml", A.renderBeli();
+  },
+  beliMode: (d) => {
+    S.beli.mode = d.v, A.renderBeli();
+  },
+  beliHmode: (d) => {
+    S.beli.hmode = d.v, S.beliFokus = "bHrg", A.renderBeli();
+  },
+  beliLaci: () => {
+    S.beli.laci = !S.beli.laci, A.renderBeli();
+  },
+  beliMasuk: () => {
+    const f = S.beli, b = bahanById(f.id), unitMasuk = f.mode === "beli" ? f.jml * b.isi : f.jml, nBeli = f.mode === "beli" ? f.jml : f.jml / (b.isi || 1), h = parseInt(String(f.harga).replace(/\D/g, ""), 10) || 0, total = f.hmode === "total" ? h : Math.round(h * f.jml), hSat = nBeli > 0 ? Math.round(total / nBeli) : 0, satuan = f.mode === "beli" ? b.satuan : b.unit;
+    if (!(total > 0) || !(f.jml > 0)) return toast("Isi jumlah dan harga");
+    const row = { bahanId: b.id, nama: b.nama + " \xB7 " + f.jml + " " + satuan, ket: rp(hSat) + "/" + b.satuan + " \xB7 +" + Math.round(unitMasuk * 100) / 100 + " " + b.unit, jumlah: Math.round(unitMasuk * 100) / 100, jumlahBeli: Math.round(nBeli * 100) / 100, hSat, total, dariLaci: f.laci, harga: "tetap" };
+    if (b.harga > 0 && hSat !== b.harga) return S.rowTunda = row, A.formHarga();
+    b.harga || (row.harga = "baru"), A.tambahBelanja(row);
+  },
+  tambahBelanja: (row) => {
+    (S.belanja || (S.belanja = [])).push(row), lsSet("pg-belanja", JS(S.belanja)), S.rowTunda = null, S.beli = null, S.beliFokus = null, closeModal(), toast(row.nama + " masuk keranjang"), render();
+  },
+  formHarga: (d) => {
+    const r = S.rowTunda, b = r && bahanById(r.bahanId);
+    if (!b) return;
+    const st = hitungStok(S.bahan, S.keluar, S.tx, hariIni())[b.id], sisaBeli = Math.max(0, st && st.mulai ? st.sisa : 0) / (b.isi || 1), avg = Math.round((sisaBeli * b.harga + r.jumlahBeli * r.hSat) / Math.max(1e-9, sisaBeli + r.jumlahBeli)), beda = r.hSat - b.harga, pilih = d && d.v || S.pilihHarga || "avg", nilai = { avg, lifo: r.hSat, tetap: b.harga };
+    S.pilihHarga = pilih;
+    const opsi = (k, judul, ket) => '<button class="opsi '.concat(pilih === k ? "on" : "", '" data-a="formHarga" data-v="').concat(k, '" aria-pressed="').concat(pilih === k, '"><span class="t"><span>').concat(judul, '</span><span class="num">').concat(rp(nilai[k]), '</span></span><span class="small muted">').concat(ket, "</span></button>");
+    showModal('<h2>Harga '.concat(esc(b.nama.toLowerCase()), " ").concat(beda > 0 ? "naik " : "turun ", rp(Math.abs(beda)), ' dari biasanya</h2>\n    <div class="kpis" style="grid-template-columns:1fr 1fr"><div class="kpi"><span class="label">Biasanya (Profil)</span><span class="v" style="font-size:18px">').concat(rp(b.harga), '</span><span class="small muted">/ ').concat(esc(b.satuan), '</span></div><div class="kpi"><span class="label">Beli hari ini</span><span class="v" style="font-size:18px">').concat(rp(r.hSat), '</span><span class="small muted">/ ').concat(esc(b.satuan), '</span></div></div>\n    <b class="small">Harga biasa di Profil mau pakai yang mana?</b>\n    ').concat(opsi("avg", "Rata-rata (Average)", "Sisa " + (Math.round(sisaBeli * 10) / 10).toString().replace(".", ",") + " " + esc(b.satuan) + " \xD7 " + rp(b.harga) + " + " + r.jumlahBeli + " " + esc(b.satuan) + " \xD7 " + rp(r.hSat) + ". Disarankan.")).concat(opsi("lifo", "Harga terakhir (LIFO)", "Langsung pakai harga beli hari ini.")).concat(opsi("tetap", "Tidak, sekali ini saja", "Harga di Profil tetap; belanja tetap tercatat " + rp(r.total) + "."), '\n    <div class="row"><button class="btn" data-a="close">Batal</button><button class="btn pri" data-a="simpanPilihHarga">Simpan pilihan</button></div>'));
+  },
+  simpanPilihHarga: () => {
+    const r = S.rowTunda, b = r && bahanById(r.bahanId);
+    if (!b) return closeModal();
+    const p = S.pilihHarga || "avg", st = hitungStok(S.bahan, S.keluar, S.tx, hariIni())[b.id], sisaBeli = Math.max(0, st && st.mulai ? st.sisa : 0) / (b.isi || 1), avg = Math.round((sisaBeli * b.harga + r.jumlahBeli * r.hSat) / Math.max(1e-9, sisaBeli + r.jumlahBeli)), beda = r.hSat - b.harga;
+    r.harga = p, r.hargaBaru = p === "avg" ? avg : p === "lifo" ? r.hSat : b.harga, r.naik = (beda > 0 ? "▲ naik " : "▼ turun ") + rp(Math.abs(beda)) + "/" + b.satuan + " \xB7 " + (p === "avg" ? "pakai rata-rata " + rp(avg) : p === "lifo" ? "pakai harga terakhir" : "sekali ini saja"), S.pilihHarga = null, A.tambahBelanja(r);
+  },
+  hapusBelanja: (d) => {
+    (S.belanja || []).splice(+d.v, 1), lsSet("pg-belanja", JS(S.belanja)), render();
+  },
+  formBelanjaLain: () => showModal('<h2>Belanja lain</h2><p class="small muted" style="margin:0">Untuk belanja tanpa stok: es batu, plastik, gaji, listrik.</p>\n    <label class="field">Untuk apa<input id="blNama" placeholder="cth: es batu &amp; plastik"></label>\n    <label class="field">Kategori<select id="blKat">'.concat(Object.entries(KAT_KELUAR).map(([k, [l]]) => '<option value="' + k + '"' + (k === "lain" ? " selected" : "") + ">" + l + "</option>").join(""), '</select></label>\n    <label class="field">Nominal (Rp)<input id="blNom" type="number" inputmode="numeric" min="0" step="500"></label>\n    <label class="ck"><input type="checkbox" id="blLaci"> Diambil dari uang laci</label>\n    <div class="row"><button class="btn" data-a="close">Batal</button><button class="btn pri" data-a="belanjaLainMasuk">Masukkan ke keranjang</button></div>')),
+  belanjaLainMasuk: () => {
+    const n = parseInt($("#blNom").value, 10), nama = $("#blNama").value.trim() || "Belanja lain";
+    if (!(n > 0)) return toast("Isi nominal");
+    A.tambahBelanja({ bahanId: null, nama, ket: (KAT_KELUAR[$("#blKat").value] || ["Lain-lain"])[0] + " \xB7 bukan stok", kategori: $("#blKat").value, total: n, dariLaci: $("#blLaci").checked });
+  },
+  simpanBelanja: async () => {
+    const rows = S.belanja || [];
+    if (!rows.length) return;
+    await cekPergantianHari();
+    let ubahHarga = !1;
+    for (const r of rows) {
+      const b = r.bahanId && bahanById(r.bahanId), k = { id: uid(), tanggal: hariIni(), waktu: isoNow(), kategori: b ? katKeluarDari(b) : r.kategori || "lain", nominal: r.total, catatan: b ? r.nama + " @" + rp(r.hSat) + "/" + b.satuan : r.nama, dariLaci: !!r.dariLaci };
+      b && (k.bahanId = b.id, k.jumlah = r.jumlah, k.jumlahBeli = r.jumlahBeli, k.hargaSatuan = r.hSat, k.metodeHarga = r.harga);
+      S.keluar.push(k), await dbPut("keluar", k);
+      b && (r.harga === "baru" ? (b.harga = r.hSat, ubahHarga = !0) : (r.harga === "avg" || r.harga === "lifo") && r.hargaBaru && (b.harga = r.hargaBaru, ubahHarga = !0));
+    }
+    ubahHarga && (perbaruiModal(), await saveMeta("bahan", S.bahan), await saveMeta("menu", S.menu));
+    const tot = rows.reduce((s, r) => s + r.total, 0);
+    S.belanja = [], lsSet("pg-belanja", null), toast("Belanja " + rp(tot) + " tersimpan, stok bertambah"), render();
+  },
+  formKurang: (d) => {
+    const b = bahanById(d.v);
+    if (!b) return;
+    S.kurang = { id: b.id, n: 1, alasan: "Basi / rusak" }, A.renderKurang();
+  },
+  renderKurang: () => {
+    const f = S.kurang, b = bahanById(f.id), st = hitungStok(S.bahan, S.keluar, S.tx, hariIni())[b.id];
+    showModal('<h2>Kurangi stok '.concat(esc(b.nama), '</h2><p class="small muted" style="margin:0">Sisa ').concat(st.mulai ? st.sisa + " " + esc(b.unit) : "belum dicatat", ". Untuk stok yang tidak terjual; tidak dihitung sebagai penjualan.</p>\n    <div class=\"step\"><button class=\"pmin\" data-a=\"kurangN\" data-v=\"-1\" aria-label=\"Kurangi\">−</button><label class=\"sr\" for=\"krN\">Jumlah</label><input id=\"krN\" inputmode=\"decimal\" value=\"").concat(f.n, '" data-i="kurangIsi"><button class="pplus" data-a="kurangN" data-v="1" aria-label="Tambah">+</button></div><p class="small muted" style="margin:0">dalam ').concat(esc(b.unit), '</p>\n    <div class="chips" role="group" aria-label="Alasan">').concat(["Basi / rusak", "Dimakan sendiri", "Salah hitung"].map((a) => '<button class="' + (f.alasan === a ? "on" : "") + '" data-a="kurangAlasan" data-v="' + a + '" aria-pressed="' + (f.alasan === a) + '">' + a + "</button>").join(""), '</div>\n    <div class="row"><button class="btn" data-a="close">Batal</button><button class="btn pri" data-a="simpanKurang">Kurangi ').concat(f.n, " ").concat(esc(b.unit), "</button></div>"));
+  },
+  kurangN: (d) => {
+    S.kurang.n = Math.max(0, Math.round(((+S.kurang.n || 0) + +d.v) * 10) / 10), A.renderKurang();
+  },
+  kurangAlasan: (d) => {
+    S.kurang.alasan = d.v, A.renderKurang();
+  },
+  simpanKurang: async () => {
+    const f = S.kurang, b = bahanById(f.id), n = +f.n || 0;
+    if (!(n > 0)) return toast("Isi jumlah");
+    const k = { id: uid(), tanggal: hariIni(), waktu: isoNow(), kategori: "opname", nominal: 0, catatan: f.alasan, bahanId: b.id, jumlah: -n };
+    S.keluar.push(k), await dbPut("keluar", k), S.kurang = null, closeModal(), toast("Stok " + b.nama + " −" + n + " " + b.unit), render();
+  },
+  formBahanBaru: () => showModal('<h2>Bahan baru</h2>\n    <label class="field">Nama bahan<input id="nbNama" placeholder="cth: Tahu"></label>\n    <label class="field">Kategori stok<select id="nbKat">'.concat(KATB.map(([k, l]) => '<option value="' + k + '"' + (k === (S.katStok || "daging") ? " selected" : "") + ">" + l + "</option>").join(""), '</select></label>\n    <div class="formgrid"><label class="field">Dibeli per<input id="nbSat" placeholder="kg / ikat / dus"></label><label class="field">Jadi berapa<input id="nbIsi" type="number" inputmode="decimal" min="0.1" step="0.5" value="1"></label><label class="field">Satuan pakai<input id="nbUnit" placeholder="porsi / potong"></label><label class="field">Harga biasa (Rp)<input id="nbHrg" type="number" inputmode="numeric" min="0" step="500"></label></div>\n    <p class="small muted" style="margin:0">Contoh: Tahu, dibeli per <b>papan</b>, jadi <b>10</b> <b>potong</b>, harga biasa Rp18.000.</p>\n    <div class="row"><button class="btn" data-a="close">Batal</button><button class="btn pri" data-a="simpanBahanBaru">Tambah bahan</button></div>')),
+  simpanBahanBaru: async () => {
+    const nama = $("#nbNama").value.trim();
+    if (!nama) return toast("Isi nama bahan");
+    const id = nama.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + uid().slice(-4), sat = $("#nbSat").value.trim() || "kg", unit = $("#nbUnit").value.trim() || sat;
+    S.bahan.push({ id, nama, kat: $("#nbKat").value, satuan: sat, isi: Math.max(0.1, parseFloat(String($("#nbIsi").value).replace(",", ".")) || 1), unit, harga: parseInt($("#nbHrg").value, 10) || 0, stokSaja: !0 }), S.katStok = $("#nbKat").value, await saveMeta("bahan", S.bahan), closeModal(), toast("Bahan " + nama + " ditambahkan"), render();
   },
   metOrang: (d) => {
     const [i, m] = d.v.split("|");
@@ -1620,6 +2009,12 @@ const A = {
         toast("Foto tidak bisa dibaca. Coba file JPG atau PNG.");
       }
   },
+  beliIsi: (v, el) => {
+    S.beli && (S.beli[el.dataset.k] = el.dataset.k === "jml" ? Math.max(0, parseFloat(String(v).replace(",", ".")) || 0) : String(v).replace(/[^\d]/g, ""), S.beliFokus = el.id, clearTimeout(S.beliT), S.beliT = setTimeout(() => A.renderBeli(), 450));
+  },
+  kurangIsi: (v) => {
+    S.kurang && (S.kurang.n = Math.max(0, parseFloat(String(v).replace(",", ".")) || 0));
+  },
   bahan: (v, el) => {
     const b = bahanById(el.dataset.id), k = el.dataset.k;
     if (!b) return;
@@ -1840,8 +2235,10 @@ async function start() {
     S.persist = await ((_b = (_a = navigator.storage) == null ? void 0 : _a.persist) == null ? void 0 : _b.call(_a));
   } catch (e) {
   }
+  CL.on && ["set", "bahan", "perangkat"].forEach((k) => CL.base[k] = CL.m.meta.has(k) ? CL.m.meta.get(k) : JS(null));
   const meta = Object.fromEntries((await dbAll("meta")).map((x) => [x.k, x.v]));
-  if (S.set = __spreadValues(__spreadValues({}, SET0), meta.set || {}), S.menu = meta.menu || MENU0.map((m) => __spreadValues({}, m)), S.bahan = meta.bahan || BAHAN0.map((b) => __spreadValues({}, b)), S.overhead = meta.overhead || OVERHEAD0.map((o) => __spreadValues({}, o)), meta.menuV2 || await migrasiMenuV2(), meta.resepV1 || (S.menu.forEach((m) => {
+  S.perangkat = meta.perangkat || {};
+  if (S.set = __spreadValues(__spreadValues({}, SET0), meta.set || {}), S.menu = meta.menu || MENU0.map((m) => __spreadValues({}, m)), S.bahan = (meta.bahan || BAHAN0.map((b) => __spreadValues({}, b))).concat([]), lengkapiBahan(), S.overhead = meta.overhead || OVERHEAD0.map((o) => __spreadValues({}, o)), meta.menuV2 || await migrasiMenuV2(), meta.resepV1 || (S.menu.forEach((m) => {
     !m.resep && RESEP0[m.id] && (m.resep = RESEP0[m.id].map(([bahanId, qty]) => ({ bahanId, qty })));
   }), await saveMeta("resepV1", !0)), perbaruiModal(), await saveMeta("bahan", S.bahan), await saveMeta("overhead", S.overhead), await saveMeta("menu", S.menu), S.hargaAyam = meta.hargaAyam || [], S.aktif = meta.aktif || null, S.tx = await dbAll("tx"), S.keluar = await dbAll("keluar"), S.hari = await dbAll("hari"), S.contoh = !!meta.contoh, meta.menu || await saveMeta("menu", S.menu), meta.set || await saveMeta("set", S.set), !meta.dimulai && (await saveMeta("dimulai", isoNow()), !S.tx.length && !CL.on)) {
     const c = buatContoh();
@@ -1849,7 +2246,7 @@ async function start() {
   }
   perbaruiModal(), await saveMeta("menu", S.menu);
   const h = (location.hash || "").slice(1);
-  ["kasir", "hari", "laris", "untung", "keluar", "riwayat", "profil"].includes(h) && (S.view = h), await cekPergantianHari(!0), render(), CL.on ? (CL.siap = !0, CL.kotor.forEach((c) => terapkanCloud(c)), CL.kotor.size && render(), CL.kotor.clear(), lsGet("pg-baru") && (lsSet("pg-baru", null), S.profilTab = "data", render(), toast("Toko dibuat · kode " + CL.kode)), addEventListener("online", renderSync), addEventListener("offline", renderSync)) : idb || toast("Penyimpanan perangkat tidak tersedia: data hilang saat aplikasi ditutup"), setInterval(tick, 1e3), document.addEventListener("visibilitychange", () => {
+  ["kasir", "hari", "laris", "untung", "keluar", "riwayat", "profil"].includes(h) && (S.view = h), await cekPergantianHari(!0), render(), CL.on ? (CL.siap = !0, CL.kotor.forEach((c) => terapkanCloud(c)), daftarPerangkat(), CL.kotor.size && render(), CL.kotor.clear(), lsGet("pg-baru") && (lsSet("pg-baru", null), S.profilTab = "data", render(), toast("Toko dibuat · kode " + CL.kode)), addEventListener("online", renderSync), addEventListener("offline", renderSync)) : idb || toast("Penyimpanan perangkat tidak tersedia: data hilang saat aplikasi ditutup"), setInterval(tick, 1e3), document.addEventListener("visibilitychange", () => {
     document.hidden || (cekPergantianHari(), render());
   }), "serviceWorker" in navigator && location.protocol !== "file:" && navigator.serviceWorker.register("sw.js").catch(() => {
   });

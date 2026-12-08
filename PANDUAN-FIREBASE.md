@@ -82,3 +82,31 @@ Selesai. Di header ada tanda status: **✓ Tersinkron**, **↻ Menyinkron**, ata
 | Layar sambung tidak muncul sama sekali | `firebase-config.js` masih berisi `ISI_...`, atau belum upload ulang |
 | "Kode toko tidak ditemukan" | Salah ketik kode, atau HP pertama belum selesai *Buat toko baru* |
 | Status lama di "Menyinkron" | Sinyal lemah; data tetap aman di HP |
+
+## QRIS otomatis (GoPay Merchant + MacroDroid)
+Agar HP pembaca notifikasi (MacroDroid) boleh mengirim notifikasi QRIS ke toko, ganti Rules
+Firestore dengan versi ini lalu **Publish**:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /toko/{kode}/{koleksi}/{id} {
+      allow read, write: if request.auth != null
+                         && kode.matches('PG-[A-Z0-9]{4}-[A-Z0-9]{4}');
+    }
+    // Notifikasi QRIS dari MacroDroid: hanya boleh menambah, dan wajib membawa token rahasia toko
+    match /toko/{kode}/qris/{id} {
+      allow create: if kode.matches('PG-[A-Z0-9]{4}-[A-Z0-9]{4}')
+        && request.resource.data.keys().hasOnly(['token', 'teks'])
+        && request.resource.data.token is string
+        && request.resource.data.teks is string
+        && request.resource.data.teks.size() < 500
+        && get(/databases/$(database)/documents/toko/$(kode)/meta/qrisToken).data.j
+             == '"' + request.resource.data.token + '"';
+    }
+  }
+}
+```
+Token rahasia dibuat otomatis saat QRIS otomatis diaktifkan (Profil → Info toko). Alamat dan isi
+HTTP Request untuk MacroDroid tampil di bagian yang sama.
