@@ -75,3 +75,13 @@ Lolos tanpa masalah: stok lintas HP, batal transaksi tersinkron, QRIS otomatis d
 - Pasangkan QRIS manual untuk pembayaran yang kurang/lebih: selisihnya disimpan di transaksi tetapi belum tampil di laporan.
 - Stok baru dihitung sejak belanja pertama bahan itu dicatat; sebelum itu tertulis "belum ada catatan".
 - Foto asli Ayam Goreng, Ati Ampela, dan Paket Ayam Bakar berukuran kecil (400 px), sehingga agak buram di layar tajam.
+
+## Pembaruan 9 Des 2026 (malam)
+- Fitur baru: cetak langsung ke printer Bluetooth (Profil → Resi), RawBT sebagai cadangan, struk menyesuaikan panjang isi
+- Fitur baru: pesanan belum bayar bisa dibatalkan tanpa PIN; tombol Batal di layar bayar; "+ Tambah menu" untuk pesanan yang sudah lunas (pesanan susulan)
+- Fitur baru: Hari Ini bisa pilih tanggal atau bulan
+- Stok & Belanja dibagi dua: Bahan harian dan Bumbu & dapur (pengingat beli ulang); form + Bahan baru disederhanakan
+- Form tambah menu: tanpa isian modal; modal diambil dari bahan di Stok & Belanja
+- Untung = harga jual − harga beli bahan (bumbu, gas, listrik tidak dihitung)
+- Menu baru: Ikan Nila Bakar 17rb, Ikan Nila Goreng 17rb, Paru Goreng 16rb, Es Teh Manis 5rb, Es Teh Tawar 5rb (+ foto)
+- Cache service worker: kasir-pg-v42
